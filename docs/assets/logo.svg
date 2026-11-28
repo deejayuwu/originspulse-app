@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="op-border" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#52f0dc"/>
+      <stop offset="52%" stop-color="#18d8b0"/>
+      <stop offset="100%" stop-color="#f020d0"/>
+    </linearGradient>
+    <linearGradient id="op-bg" x1="12" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2a124c"/>
+      <stop offset="100%" stop-color="#120624"/>
+    </linearGradient>
+    <linearGradient id="op-pulse" x1="12" y1="32" x2="54" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#52f0dc"/>
+      <stop offset="55%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ff62e4"/>
+    </linearGradient>
+  </defs>
+  <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="url(#op-bg)" stroke="url(#op-border)" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="32,9.5 51,20.5 51,43.5 32,54.5 13,43.5 13,20.5" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.2"/>
+  <polyline points="11,34 22,34 27.5,17 35.5,47 41.5,27 46,34 53,34" stroke="#0e0519" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+  <polyline points="11,34 22,34 27.5,17 35.5,47 41.5,27 46,34 53,34" stroke="url(#op-pulse)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
