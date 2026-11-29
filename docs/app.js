@@ -2,135 +2,144 @@
 (() => {
   const $ = id => document.getElementById(id);
 
+  function cssToken(name){
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
   const I18N = {
     es: {
-      nav_play: 'Probar HUD', nav_video: 'Showcase', nav_feat: 'Funciones', nav_pricing: 'Planes', nav_setup: 'Instalación', nav_dl: 'Descargar',
-      hero_kicker: 'STARTER GRATIS + PRO 4,20 € (COMING SOON) · WINDOWS · OBS',
-      hero_title: 'EL HUD BROADCAST, TORNEOS Y COACH PARA <span class="grad">ORIGINS TCG</span>',
-      hero_sub: 'Detecta automáticamente victorias/derrotas (ES/EN), incluye HUD profesional de Torneos Bo3/Bo5, alertas !deck, ruleta neón, mando móvil por QR y Coach competitivo estilo iTero.',
-      hero_btn_dl: 'Descargar Starter Gratis (.exe)',
-      hero_btn_pro: 'Ver Pro (4,20 € · Coming Soon)',
-      hero_btn_try: 'Probar HUD en vivo',
-      meta_win: 'Windows 10 / 11 · Sin Python',
-      meta_free: 'Starter 0 € · Pro 4,20 € pago único (Coming Soon)',
-      vid_tab_free: '▶ Vídeo Starter (Gratis)',
-      vid_tab_pro: '★ Vídeo Pro (4,20 € · Coming Soon)',
-      vid_bar_free: 'Tráiler Starter Gratis · OriginsPulse v3.1',
-      vid_bar_pro: 'Tráiler OriginsPulse Pro (4,20 € · Coming Soon)',
-      pg_eyebrow: 'SANDBOX INTERACTIVO',
-      pg_title: 'Pruébalo aquí mismo, sin instalar nada',
-      pg_desc: 'Cambia entre los 4 temas broadcast, simula victorias o derrotas, cambia de Líder Legendario y personaliza colores y opacidad igual que en tu directo.',
-      pg_stage_lbl: 'VISTA PREVIA DE DIRECTO OBS',
+      nav_play: 'Sandbox', nav_demos: 'Vídeos', nav_specs: 'Módulos', nav_editions: 'Starter y Pro', nav_install: 'Instalación', nav_dl: 'Descargar .exe',
+      hero_eyebrow: 'WINDOWS 10/11 · OBS WEBSOCKET · EN / ES',
+      hero_title: 'Marcador automático, HUD de torneo Bo3/Bo5 y Coach para Origins TCG.',
+      hero_sub: 'Lee el cartel de victoria o derrota directo desde OBS sin tocar el teclado. Incluye marcador de torneos Bo3/Bo5, alertas en vivo y lectura local de rivales, localizaciones y barreras 20/40.',
+      hero_btn_dl: 'Descargar Starter (.exe)',
+      hero_btn_compare: 'Comparar Starter y Pro',
+      fact_os_k: 'Requisitos', fact_os_v: 'Windows 10/11 · Sin Python',
+      fact_tier_k: 'Modelo', fact_tier_v: 'Starter 0 € · Pro 4,20 € único',
+      fact_ver_k: 'Versión',
+      pg_stage_lbl: 'OBS PREVIEW · INTERACTIVO',
       bg_arena: 'Tablero', bg_dark: 'Oscuro', bg_grid: 'Rejilla', bg_light: 'Claro',
-      sim_win: '+1 Victoria', sim_loss: '+1 Derrota', sim_undo: 'Deshacer', sim_reset: 'Reiniciar', sim_auto: 'Auto-Demo',
-      pg_themes: 'Tema visual', pg_decks: 'Mazo / Líder Legendario detectado',
+      sim_win: '+1 Victoria', sim_loss: '+1 Derrota', sim_undo: 'Deshacer', sim_reset: 'Reiniciar', sim_auto: 'Auto',
+      pg_themes: 'Tema visual', pg_decks: 'Mazo / Líder Legendario',
       pg_density: 'Formato', fmt_full: 'Completo', fmt_compact: 'Compacto',
-      pg_ovl_lang: 'Textos del overlay', pg_scale: 'Escala', pg_opacity: 'Opacidad del fondo',
+      pg_ovl_lang: 'Idioma del overlay', pg_scale: 'Escala', pg_opacity: 'Fondo',
       tog_wr: 'Win Rate (%)', tog_st: 'Racha', tog_pips: 'Últimas 10', tog_deck: 'Mazo activo',
-      btn_reset_cols: 'Restaurar colores', pg_obs_url: 'URL generada para OBS:', btn_copy: 'Copiar', btn_copied: 'Copiado',
-      ft_eyebrow: 'SUITE BROADCAST + COACH COMPETITIVO',
-      ft_title: 'Todo lo que necesita tu directo y tu subida de rango',
-      f1_t: 'Detección automática EN & ES de fábrica',
-      f1_d: 'Reconoce ¡VICTORIA! / ¡DERROTA! y VICTORY! / DEFEAT! desde el minuto uno con forma IoU + acento neón, gestor de plantillas y probador con capturas.',
-      f2_t: 'Coach Competitivo estilo iTero (OCR en partida)',
-      f2_d: 'Lee Rival, Legendary rival, Localizaciones y Barreras 20/40 en vivo: memoria de rivales, matriz de matchups, versionado v1 vs v2, calculadora de 25 cartas y Macro Insights anti-tilt.',
-      f3_t: 'HUD de Torneos Bo3/Bo5 + Alertas y Ruleta OBS',
-      f3_d: 'Marcador broadcast profesional de torneos Bo3 y Bo5 con Match Point y auto-score, pop-up !deck desde el chat, Ruleta Neón de mazos, logo propio y HUD vertical 9:16 para TikTok Live.',
-      f4_t: 'Mando Móvil QR (Stream Deck gratis)',
-      f4_d: 'Escanea el código QR desde tu móvil o tablet en Wi-Fi para controlar marcador, pop-up !deck, ruleta, clips OBS y cambio de mazo sin gastar 150 € en hardware.',
-      f5_t: 'OBS Triggers: Auto-Hide, Auto-Clip y Efecto Meme',
-      f5_d: 'Oculta el HUD automáticamente cuando sales a los menús, guarda OBS Replay Buffer al encadenar victorias y dispara filtros de cámara en derrotas.',
-      f6_t: 'Fábrica de Contenido Post-Stream (YouTube / X / Discord)',
-      f6_d: 'Capítulos de YouTube con timestamps en 1 clic, tarjetas PNG 16:9 y 9:16, generador de miniaturas 720p y publicación automática en Discord Webhook.',
-      pr_eyebrow: 'SIMPLE · SIN SUSCRIPCIONES',
-      pr_title: 'Starter gratis para siempre · Pro por solo 4,20 €',
-      pr_desc: 'Descarga Starter hoy gratis. La versión Pro está en beta cerrada en directo con Chechazo y abrirá pagos muy pronto.',
-      p1_name: 'Starter', p1_badge: 'Gratis', p1_price: '0 €', p1_sub: 'para siempre',
-      p1_list: '<li>Auto-detector W/L (ES + EN) de fábrica</li><li>Tema Origins Neon completo con animaciones</li><li>Mazo manual, racha, % WR y últimas 10</li><li>Atajos globales de teclado + bandeja Windows</li><li class="dim">Incluye micro-badge discreto OriginsPulse</li>',
-      p1_cta: 'Descargar Starter gratis',
-      p2_name: 'OriginsPulse Pro', p2_badge: 'Coming Soon', p2_price: '4,20 €', p2_sub: 'pago único',
-      p2_list: '<li><strong>Sin marca de agua + logo propio en el HUD</strong></li><li><strong>HUD de Torneos Bo3 / Bo5</strong> incluido con Match Point y auto-sync</li><li>4 temas + colores custom + HUD Vertical TikTok 9:16 + ECG Pulse</li><li><strong>Coach estilo iTero:</strong> OCR Rival, Localizaciones, Barreras 20/40, v1/v2 y Macro Insights</li><li><strong>Studio OBS:</strong> pop-up !deck del chat, Ruleta Neón, Alertas 3W/5W y Mando Móvil QR</li><li>OBS Auto-Hide, Replay Buffer, Capítulos YouTube, Session Cards PNG y Discord</li>',
-      p2_cta: 'Coming Soon · Próximamente (4,20 €)',
-      p2_foot: 'Actualmente en beta cerrada con Chechazo · Pago único sin cuotas cuando abra',
-      st_eyebrow: 'EN MENOS DE 60 SEGUNDOS',
-      st_title: 'Configuración guiada en 4 pasos',
-      s1_t: 'Instala sin complicaciones', s1_d: 'Ejecuta OriginsPulse-Setup.exe. No pide administrador ni Python.',
-      s2_t: 'Conecta con OBS WebSocket', s2_d: 'El asistente te dice dónde activar WebSocket en OBS y verifica la conexión.',
-      s3_t: 'Elige tu fuente y tema', s3_d: 'Selecciona tu captura de Origins TCG y añade el overlay en la esquina que quieras con un clic.',
-      s4_t: 'Juega, analiza y haz directo', s4_d: 'El marcador cuenta solo tus partidas y el Coach registra rivales, mazos y localizaciones.',
-      cta_t: '¿Listo para llevar tu directo de Origins TCG al siguiente nivel?',
-      cta_d: 'Descarga OriginsPulse Starter gratis y prueba tu HUD de torneo en menos de 1 minuto.',
-      foot_note: 'OriginsPulse — Suite de broadcast y coach competitivo para Origins TCG. No afiliado a Koin Games.',
+      col_w: 'W', col_l: 'L', btn_reset_cols: 'Restaurar',
+      pg_obs_url: 'URL OBS:', btn_copy: 'Copiar', btn_copied: 'Copiado',
+      vid_eyebrow: 'GRABADO SOBRE EL PRODUCTO',
+      vid_title: 'Starter y Pro en funcionamiento',
+      vid_tab_free: 'Starter (0 €)',
+      vid_tab_pro: 'Pro (4,20 € · Beta)',
+      vid_bar_free: 'Demo Starter · Auto-detector W/L y tema Origins Neon',
+      vid_bar_pro: 'Demo Pro · Torneo Bo3/Bo5, Studio OBS y Coach local',
+      sp_eyebrow: 'ARQUITECTURA LOCAL',
+      sp_title: 'Tres bloques, cero nube y control total desde OBS',
+      sp_desc: 'OriginsPulse corre como servidor local en Windows y se integra como dock y fuentes de navegador en OBS sin subir capturas ni cuentas a terceros.',
+      t1_title: 'Detector y HUD principal',
+      t1_lead: 'Identifica ¡VICTORIA! / ¡DERROTA! y VICTORY! / DEFEAT! de fábrica mediante forma IoU + acento de color.',
+      t1_list: '<li>4 estilos broadcast + formato vertical 9:16 para TikTok Live</li><li>Detección automática de mazo y Líder Legendario en selección</li><li>Gestor visual de plantillas y probador con capturas</li><li>Atajos globales de Windows + comandos de chat en Twitch</li>',
+      t2_title: 'Torneos Bo3/Bo5 y Studio OBS',
+      t2_lead: 'Pensado para directos de torneo y comunidad sin hardware externo.',
+      t2_list: '<li>Marcador Bo3 y Bo5 con Match Point, Decider y auto-sync W/L</li><li>Pop-up !deck de 12 s en OBS activado por viewers del chat</li><li>Ruleta de mazos en OBS y mando táctil desde el móvil por QR</li><li>Triggers OBS: ocultar en menús, Replay Buffer y filtro en derrota</li>',
+      t3_title: 'Coach competitivo local (OCR)',
+      t3_lead: 'Lee la partida directamente de tu fuente OBS mientras juegas y guarda tu histórico en disco.',
+      t3_list: '<li>OCR de Rival, Legendary rival, 3 Localizaciones y Barreras 20/40</li><li>Memoria de rivales y notas tácticas automáticas al cruzarlos</li><li>Matriz de matchups, versionado de mazos (v1 vs v2) y robo en 25 cartas</li><li>Capítulos de YouTube, tarjetas PNG 16:9 / 9:16 y webhook de Discord</li>',
+      ed_eyebrow: 'DOS VERSIONES · SIN CUOTAS MENSUALES',
+      ed_title: 'Starter gratis siempre. Pro por 4,20 € pago único.',
+      ed_desc: 'Starter está disponible hoy mismo. La versión Pro está en beta cerrada en directo con Chechazo y abrirá pago único en breve.',
+      e1_name: 'Starter', e1_role: 'Para llevar tu marcador automático en directo', e1_badge: 'DISPONIBLE',
+      e1_price: '0 €', e1_period: 'para siempre',
+      e1_list: '<li>Auto-detector W/L (ES + EN) listo de fábrica</li><li>Tema Origins Neon completo con animaciones y racha</li><li>Etiqueta de mazo, % WR y tira de últimas 10 partidas</li><li>Atajos globales de teclado, Twitch chat y bandeja Windows</li><li class="note">Incluye micro-etiqueta discreta de OriginsPulse en el HUD</li>',
+      e1_cta: 'Descargar Starter (.exe)',
+      e2_name: 'OriginsPulse Pro', e2_role: 'Torneos Bo3/Bo5, Studio OBS y Coach OCR', e2_badge: 'BETA CERRADA',
+      e2_price: '4,20 €', e2_period: 'pago único · sin suscripción',
+      e2_list: '<li><strong>Sin marca de agua</strong> y soporte para el logo de tu canal en el HUD</li><li><strong>HUD de Torneos Bo3 / Bo5</strong> (/tournament) con Match Point y auto-score</li><li>4 temas, colores a medida, formato TikTok 9:16 y gráfica ECG Pulse</li><li><strong>Coach OCR local:</strong> memoria de rivales, matchups, v1/v2 y barreras 20/40</li><li><strong>Studio OBS:</strong> !deck en pantalla, ruleta, alertas 3W/5W y mando móvil QR</li><li>Auto-Hide en OBS, Replay Buffer, capítulos YouTube, tarjetas PNG y Discord</li>',
+      e2_status: 'En pruebas en directo con Chechazo. Pago único de 4,20 € en cuanto termine la beta (las claves Founder ya se activan en Ajustes).',
+      st_eyebrow: 'PUESTA EN MARCHA',
+      st_title: 'En OBS en cuatro pasos',
+      s1_t: 'Instala en Windows', s1_d: 'Ejecuta OriginsPulse-Setup.exe. No pide permisos de administrador ni Python.',
+      s2_t: 'Activa OBS WebSocket', s2_d: 'El asistente indica dónde copiar la contraseña de OBS y comprueba la conexión.',
+      s3_t: 'Añade el overlay', s3_d: 'Elige tu captura de Origins TCG y crea la fuente del HUD o del torneo con un clic.',
+      s4_t: 'Juega y emite', s4_d: 'Cada partida suma sola en el marcador y el Coach guarda rivales y localizaciones.',
+      dl_title: 'OriginsPulse-Setup.exe · Starter gratis (Windows 10/11)',
+      dl_meta: 'Instalador firmado por GitHub Actions · ~22 MB · Actualizable desde el panel',
+      foot_note: 'OriginsPulse — Herramienta independiente de broadcast y estadísticas para Origins TCG. No afiliada a Koin Games.',
+      foot_support: 'Soporte',
     },
     en: {
-      nav_play: 'Live Sandbox', nav_video: 'Showcase', nav_feat: 'Features', nav_pricing: 'Pricing', nav_setup: 'Setup', nav_dl: 'Download',
-      hero_kicker: 'FREE STARTER + PRO €4.20 (COMING SOON) · WINDOWS · OBS',
-      hero_title: 'LIVE HUD, TOURNAMENT BO3/BO5 & COACH FOR <span class="grad">ORIGINS TCG</span>',
-      hero_sub: 'Auto-tracks EN/ES wins & losses, includes a live Bo3/Bo5 Tournament Broadcast HUD, chat !deck pop-ups, Neon Roulette, Mobile QR Remote & iTero-style Coach.',
-      hero_btn_dl: 'Download Free Starter (.exe)',
-      hero_btn_pro: 'See Pro (€4.20 · Coming Soon)',
-      hero_btn_try: 'Try Live HUD Sandbox',
-      meta_win: 'Windows 10 / 11 · No Python required',
-      meta_free: 'Free Starter · €4.20 one-time Pro (Coming Soon)',
-      vid_tab_free: '▶ Free Starter Trailer',
-      vid_tab_pro: '★ Pro Trailer (€4.20 · Coming Soon)',
-      vid_bar_free: 'Free Starter Showcase · OriginsPulse v3.1',
-      vid_bar_pro: 'OriginsPulse Pro Showcase (€4.20 · Coming Soon)',
-      pg_eyebrow: 'INTERACTIVE PLAYGROUND',
-      pg_title: 'Test-drive the real overlay right here',
-      pg_desc: 'Switch between all 4 broadcast themes, simulate wins & losses, swap Legendary Leaders, and tweak colors & opacity live before downloading.',
-      pg_stage_lbl: 'LIVE OBS STREAM PREVIEW',
-      bg_arena: 'Arena', bg_dark: 'Dark', bg_grid: 'Grid', bg_light: 'Light',
-      sim_win: '+1 Win', sim_loss: '+1 Loss', sim_undo: 'Undo', sim_reset: 'Reset', sim_auto: 'Auto-Demo',
-      pg_themes: 'Visual Theme', pg_decks: 'Detected Deck / Legendary Leader',
+      nav_play: 'Sandbox', nav_demos: 'Demos', nav_specs: 'Modules', nav_editions: 'Starter & Pro', nav_install: 'Install', nav_dl: 'Download .exe',
+      hero_eyebrow: 'WINDOWS 10/11 · OBS WEBSOCKET · EN / ES',
+      hero_title: 'Auto W/L scoreboard, Bo3/Bo5 tournament HUD, and Coach for Origins TCG.',
+      hero_sub: 'Reads Victory and Defeat banners straight from OBS with zero manual clicks. Ships with a Bo3/Bo5 tournament bar, live chat alerts, and local Opponent, Location, and 20/40 Barrier OCR.',
+      hero_btn_dl: 'Download Starter (.exe)',
+      hero_btn_compare: 'Compare Starter & Pro',
+      fact_os_k: 'Requirements', fact_os_v: 'Windows 10/11 · No Python',
+      fact_tier_k: 'Model', fact_tier_v: 'Starter €0 · Pro €4.20 one-time',
+      fact_ver_k: 'Release',
+      pg_stage_lbl: 'OBS PREVIEW · INTERACTIVE',
+      bg_arena: 'Board', bg_dark: 'Dark', bg_grid: 'Grid', bg_light: 'Light',
+      sim_win: '+1 Win', sim_loss: '+1 Loss', sim_undo: 'Undo', sim_reset: 'Reset', sim_auto: 'Auto',
+      pg_themes: 'Visual Theme', pg_decks: 'Deck / Legendary Leader',
       pg_density: 'Density', fmt_full: 'Full', fmt_compact: 'Compact',
-      pg_ovl_lang: 'Overlay Text Language', pg_scale: 'Scale', pg_opacity: 'Backdrop Opacity',
-      tog_wr: 'Win Rate (%)', tog_st: 'Streak', tog_pips: 'Last 10 Strip', tog_deck: 'Active Deck',
-      btn_reset_cols: 'Reset colors', pg_obs_url: 'Generated OBS Browser URL:', btn_copy: 'Copy', btn_copied: 'Copied',
-      ft_eyebrow: 'BROADCAST SUITE + COMPETITIVE COACH',
-      ft_title: 'Everything your stream and ranked climb need in one app',
-      f1_t: 'EN & ES Auto-Detection Out of the Box',
-      f1_d: 'Recognizes VICTORY! / DEFEAT! and ¡VICTORIA! / ¡DERROTA! immediately via shape IoU + neon glow verification, plus Visual Template Manager.',
-      f2_t: 'iTero-Style Competitive Coach (Live Match OCR)',
-      f2_d: 'Reads Opponents, enemy Legendaries, Locations & 20/40 Barriers live: Opponent Memory, Matchup Matrix, v1 vs v2 Deck Diff, 25-card draw odds & Anti-Tilt Macro Insights.',
-      f3_t: 'Bo3/Bo5 Tournament HUD + Alerts & Neon Roulette',
-      f3_d: 'Pro tournament scoreboard for Bo3 & Bo5 series with Match Point and auto-score, chat !deck pop-ups, Neon Deck Roulette, custom logo & 9:16 TikTok Vertical HUD.',
-      f4_t: 'Mobile QR Remote (Free Stream Deck)',
-      f4_d: 'Scan the QR code from your phone or tablet on Wi-Fi to trigger wins, !deck pop-ups, roulette spins, OBS clips & deck switches without buying $150 hardware.',
-      f5_t: 'OBS Triggers: Auto-Hide, Auto-Clip & Meme Filter',
-      f5_d: 'Automatically hides your HUD in menus, triggers OBS Replay Buffer on win streaks, and toggles webcam filters on defeat.',
-      f6_t: 'Post-Stream Content Factory (YouTube / X / Discord)',
-      f6_d: '1-click timestamped YouTube Chapters, 16:9 & 9:16 PNG Session Cards, 720p Thumbnail generator, and automatic Discord Webhook recaps.',
-      pr_eyebrow: 'SIMPLE · NO SUBSCRIPTIONS',
-      pr_title: 'Starter free forever · Pro for just €4.20',
-      pr_desc: 'Download Starter free today. Pro is currently in live closed beta with Chechazo and checkout opens soon.',
-      p1_name: 'Starter', p1_badge: 'Free', p1_price: '€0', p1_sub: 'forever',
-      p1_list: '<li>Auto W/L detector (EN + ES) out of the box</li><li>Full Origins Neon theme with animations</li><li>Manual deck label, streak, WR% & last 10</li><li>Windows global hotkeys + System Tray</li><li class="dim">Includes subtle integrated OriginsPulse badge</li>',
-      p1_cta: 'Download Starter Free',
-      p2_name: 'OriginsPulse Pro', p2_badge: 'Coming Soon', p2_price: '€4.20', p2_sub: 'one-time',
-      p2_list: '<li><strong>Watermark-free + custom channel logo in HUD</strong></li><li><strong>Bo3 / Bo5 Tournament HUD</strong> included with Match Point & auto-sync</li><li>All 4 themes + custom colors + 9:16 TikTok Vertical + ECG Pulse</li><li><strong>iTero-Style Coach:</strong> Opponent/Location/Barrier OCR, v1/v2 Deck Diff & Macro Insights</li><li><strong>OBS Studio:</strong> chat !deck pop-up, Neon Roulette, 3W/5W Alerts & Mobile QR Remote</li><li>OBS Auto-Hide, Replay Buffer, YouTube Chapters, PNG Cards & Discord Webhook</li>',
-      p2_cta: 'Coming Soon (€4.20 one-time)',
-      p2_foot: 'Currently in live closed beta with Chechazo · One-time lifetime unlock when open',
-      st_eyebrow: 'READY IN 60 SECONDS',
-      st_title: 'Guided 4-step setup wizard',
-      s1_t: 'One-click install', s1_d: 'Run OriginsPulse-Setup.exe. No admin privileges or Python needed.',
-      s2_t: 'Connect OBS WebSocket', s2_d: 'The built-in wizard shows where to enable OBS WebSocket and tests the link.',
-      s3_t: 'Pick source & theme', s3_d: 'Choose your Origins TCG capture and drop the HUD into any OBS scene corner in one click.',
-      s4_t: 'Play, analyze & stream', s4_d: 'Matches track themselves automatically while Coach logs rivals, decks & Locations.',
-      cta_t: 'Ready to level up your Origins TCG stream?',
-      cta_d: 'Download OriginsPulse Starter free and get a tournament-grade broadcast HUD in 1 minute.',
-      foot_note: 'OriginsPulse — Live broadcast suite & competitive coach for Origins TCG. Not affiliated with Koin Games.',
+      pg_ovl_lang: 'Overlay Language', pg_scale: 'Scale', pg_opacity: 'Backdrop',
+      tog_wr: 'Win Rate (%)', tog_st: 'Streak', tog_pips: 'Last 10', tog_deck: 'Active Deck',
+      col_w: 'W', col_l: 'L', btn_reset_cols: 'Reset',
+      pg_obs_url: 'OBS URL:', btn_copy: 'Copy', btn_copied: 'Copied',
+      vid_eyebrow: 'RECORDED PRODUCT DEMOS',
+      vid_title: 'Starter and Pro in action',
+      vid_tab_free: 'Starter (€0)',
+      vid_tab_pro: 'Pro (€4.20 · Beta)',
+      vid_bar_free: 'Starter Demo · Auto W/L detection and Origins Neon HUD',
+      vid_bar_pro: 'Pro Demo · Bo3/Bo5 Tournament HUD, OBS Studio, and Local Coach',
+      sp_eyebrow: 'LOCAL ARCHITECTURE',
+      sp_title: 'Three modules, zero cloud lock-in, full OBS control',
+      sp_desc: 'OriginsPulse runs as a local Windows server and docks straight into OBS without uploading gameplay captures or account credentials.',
+      t1_title: 'Detector & Main HUD',
+      t1_lead: 'Recognizes VICTORY! / DEFEAT! and ¡VICTORIA! / ¡DERROTA! out of the box via IoU shape + accent verification.',
+      t1_list: '<li>4 broadcast styles plus 9:16 vertical mode for TikTok Live</li><li>Automatic Deck & Legendary Leader detection on deck screens</li><li>Visual Template Manager and safe screenshot tester</li><li>Windows global hotkeys plus anonymous Twitch chat commands</li>',
+      t2_title: 'Bo3/Bo5 Tournaments & OBS Studio',
+      t2_lead: 'Built for live tournament broadcasts and community streams without external hardware.',
+      t2_list: '<li>Bo3 and Bo5 scoreboard with Match Point, Decider, and auto W/L sync</li><li>12s OBS !deck pop-up triggered directly by viewers in chat</li><li>On-stream Deck Roulette and Wi-Fi Mobile QR touch remote</li><li>OBS WebSocket triggers: menu Auto-Hide, Replay Buffer, defeat filter</li>',
+      t3_title: 'Local Competitive Coach (OCR)',
+      t3_lead: 'Reads live matches directly from your OBS source and stores full history on disk.',
+      t3_list: '<li>Live OCR for Opponent, enemy Legendary, 3 Locations, and 20/40 Barriers</li><li>Opponent Memory and private tactical notes when re-matching rivals</li><li>Matchup matrix, deck versioning (v1 vs v2), and 25-card draw odds</li><li>YouTube timestamp chapters, 16:9 / 9:16 PNG cards, and Discord webhook</li>',
+      ed_eyebrow: 'TWO EDITIONS · NO SUBSCRIPTIONS',
+      ed_title: 'Starter free forever. Pro is €4.20 one-time.',
+      ed_desc: 'Download Starter today. Pro is currently in live closed beta with Chechazo and opens for one-time purchase soon.',
+      e1_name: 'Starter', e1_role: 'Core automatic W/L overlay for live streams', e1_badge: 'AVAILABLE',
+      e1_price: '€0', e1_period: 'forever',
+      e1_list: '<li>Built-in EN & ES automatic W/L detection</li><li>Full Origins Neon HUD with score animations and streak</li><li>Deck label, Win Rate %, and last 10 match strip</li><li>Windows global hotkeys, Twitch chat, and System Tray</li><li class="note">Displays a small integrated OriginsPulse badge on the HUD</li>',
+      e1_cta: 'Download Starter (.exe)',
+      e2_name: 'OriginsPulse Pro', e2_role: 'Bo3/Bo5 Tournament HUD, OBS Studio & Local Coach', e2_badge: 'CLOSED BETA',
+      e2_price: '€4.20', e2_period: 'one-time · no recurring fee',
+      e2_list: '<li><strong>No watermark</strong> plus custom channel logo slot in the HUD</li><li><strong>Bo3 / Bo5 Tournament HUD</strong> (/tournament) with Match Point & auto-score</li><li>All 4 themes, custom colors, 9:16 TikTok Vertical, and ECG Pulse</li><li><strong>Local Coach OCR:</strong> Opponent Memory, matchups, v1/v2 diff, 20/40 Barriers</li><li><strong>OBS Studio:</strong> chat !deck pop-up, Deck Roulette, 3W/5W alerts, Mobile QR Remote</li><li>OBS Auto-Hide, Replay Buffer, YouTube Chapters, PNG Session Cards & Discord</li>',
+      e2_status: 'Currently in live closed beta with Chechazo. One-time €4.20 purchase opens right after beta testing (Founder keys activate in Settings).',
+      st_eyebrow: 'QUICK SETUP',
+      st_title: 'Running in OBS in four steps',
+      s1_t: 'Install on Windows', s1_d: 'Run OriginsPulse-Setup.exe. No administrator rights or Python needed.',
+      s2_t: 'Enable OBS WebSocket', s2_d: 'The wizard shows where to copy your OBS password and checks the link.',
+      s3_t: 'Add the browser source', s3_d: 'Pick your Origins TCG capture and insert the HUD or tournament bar in one click.',
+      s4_t: 'Play & broadcast', s4_d: 'Matches update automatically while Coach logs rivals, decks, and Locations.',
+      dl_title: 'OriginsPulse-Setup.exe · Free Starter (Windows 10/11)',
+      dl_meta: 'Built via GitHub Actions · ~22 MB · In-app update check',
+      foot_note: 'OriginsPulse — Independent broadcast HUD and match tracker for Origins TCG. Not affiliated with Koin Games.',
+      foot_support: 'Support',
     }
   };
 
   const DECKS = [
-    {name: 'Dracula · Discard', color: '#f020d0'},
-    {name: 'Legion of the Dead · Swarm', color: '#4ade80'},
-    {name: 'Three Not So Little Pigs · Go Wide', color: '#fb923c'},
-    {name: 'Van Helsing · Spell Control', color: '#38bdf8'},
-    {name: 'Merlin · Spellcast', color: '#a855f7'},
-    {name: 'Mulan · On Reveal', color: '#f80048'},
+    {id: 'dracula', name: 'Dracula · Discard', token: '--deck-dracula'},
+    {id: 'legion', name: 'Legion of the Dead · Swarm', token: '--deck-legion'},
+    {id: 'pigs', name: 'Three Not So Little Pigs · Go Wide', token: '--deck-pigs'},
+    {id: 'helsing', name: 'Van Helsing · Spell Control', token: '--deck-helsing'},
+    {id: 'merlin', name: 'Merlin · Spellcast', token: '--deck-merlin'},
+    {id: 'mulan', name: 'Mulan · On Reveal', token: '--deck-mulan'},
   ];
+
+  const DEF_WIN = cssToken('--win');
+  const DEF_WIN_L = cssToken('--win-l');
+  const DEF_LOSS = cssToken('--loss');
+  const DEF_LOSS_L = cssToken('--loss-l');
 
   let uiLang = (navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en';
   let history = ['L','W','W','L','W','L','W','W','W'];
@@ -155,7 +164,7 @@
 
   function applyI18n(){
     document.documentElement.lang = uiLang;
-    $('langSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === uiLang));
+    $('langSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === uiLang)));
     document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
   }
@@ -163,7 +172,7 @@
   function computeStageFit(){
     const st = $('pgStage');
     if (!st) return 1;
-    const avail = Math.max(240, st.clientWidth - 24);
+    const avail = Math.max(240, st.clientWidth - 20);
     const naturalW = state.theme === 'pill' ? 620 : state.theme === 'minimal' ? 680 : 780;
     return Math.min(1, avail / (naturalW * state.scale));
   }
@@ -175,11 +184,13 @@
     const effScale = Number((state.scale * computeStageFit()).toFixed(3));
     root.style.setProperty('--scale', effScale);
     root.style.setProperty('--bg-alpha', state.opacity);
-    const wc = state.winCol || '#18d8b0', lc = state.lossCol || '#f020d0';
+
+    const wc = state.winCol || DEF_WIN;
+    const lc = state.lossCol || DEF_LOSS;
     root.style.setProperty('--win', wc);
-    root.style.setProperty('--win-l', state.winCol ? lighten(wc, 0.34) : '#52f0dc');
+    root.style.setProperty('--win-l', state.winCol ? lighten(wc, 0.34) : DEF_WIN_L);
     root.style.setProperty('--loss', lc);
-    root.style.setProperty('--loss-l', state.lossCol ? lighten(lc, 0.34) : '#ff62e4');
+    root.style.setProperty('--loss-l', state.lossCol ? lighten(lc, 0.34) : DEF_LOSS_L);
 
     const en = state.lang === 'en', esp = state.theme === 'esports';
     $('lW').textContent = esp ? (en ? 'WINS' : 'VICTORIAS') : 'W';
@@ -214,7 +225,7 @@
     const dk = DECKS[state.deckIdx];
     $('bD').classList.toggle('hide', !state.deck);
     $('nD').textContent = dk.name;
-    root.style.setProperty('--deck-accent', dk.color);
+    root.style.setProperty('--deck-accent', `var(${dk.token})`);
 
     $('subrow').classList.toggle('hide', !state.pips);
     const rec = history.slice(-10);
@@ -234,7 +245,6 @@
       replay(row, 'draw');
     }
 
-    // Update generated OBS URL
     const q = new URLSearchParams();
     q.set('theme', state.theme);
     if (state.layout === 'compact') q.set('layout', 'compact');
@@ -250,7 +260,6 @@
     $('pgUrl').textContent = 'http://localhost:8787/overlay?' + q.toString();
   }
 
-  // Dual Video Switcher (Free Starter vs Pro 4,20€ Coming Soon)
   let activeVid = 'free';
   function setShowcaseVideo(kind){
     activeVid = kind === 'pro' ? 'pro' : 'free';
@@ -264,48 +273,57 @@
       vid.play().catch(() => {});
     }
     if ($('vidBarTitle')) $('vidBarTitle').textContent = t(activeVid === 'pro' ? 'vid_bar_pro' : 'vid_bar_free');
-    if ($('vidBarBadge')) $('vidBarBadge').textContent = activeVid === 'pro' ? 'Pro · 4,20 € Coming Soon' : 'Starter · 0 €';
+    if ($('vidBarBadge')) $('vidBarBadge').textContent = activeVid === 'pro' ? 'Pro · 4,20 € · 20 s' : 'Starter · 0 € · 15 s';
   }
   if ($('vidTabs')) $('vidTabs').querySelectorAll('button').forEach(b => { b.onclick = () => setShowcaseVideo(b.dataset.vid); });
 
-  // Bind UI controls
+  $('cWin').value = DEF_WIN;
+  $('cLoss').value = DEF_LOSS;
+
   $('langSeg').querySelectorAll('button').forEach(b => {
-    b.onclick = () => { uiLang = b.dataset.v; state.lang = uiLang; $('pgLang').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === state.lang)); applyI18n(); setShowcaseVideo(activeVid); renderHud(); };
+    b.onclick = () => {
+      uiLang = b.dataset.v;
+      state.lang = uiLang;
+      $('pgLang').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === state.lang)));
+      applyI18n();
+      setShowcaseVideo(activeVid);
+      renderHud();
+    };
   });
   $('pgThemes').querySelectorAll('button').forEach(b => {
     b.onclick = () => {
       state.theme = b.dataset.v;
-      $('pgThemes').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      $('pgThemes').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       renderHud();
     };
   });
   $('pgBgSeg').querySelectorAll('button').forEach(b => {
     b.onclick = () => {
-      $('pgBgSeg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      $('pgBgSeg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       $('pgStage').className = 'stage bg-' + b.dataset.v;
     };
   });
   $('pgLayout').querySelectorAll('button').forEach(b => {
     b.onclick = () => {
       state.layout = b.dataset.v;
-      $('pgLayout').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      $('pgLayout').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       renderHud();
     };
   });
   $('pgLang').querySelectorAll('button').forEach(b => {
     b.onclick = () => {
       state.lang = b.dataset.v;
-      $('pgLang').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      $('pgLang').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       renderHud();
     };
   });
   $('pgDecks').innerHTML = DECKS.map((d, i) =>
-    `<button type="button" class="d-chip" data-i="${i}" aria-pressed="${i === 0}"><i style="background:${d.color}"></i>${d.name}</button>`
+    `<button type="button" class="d-chip" data-i="${i}" data-deck="${d.id}" aria-pressed="${i === 0}"><i></i>${d.name}</button>`
   ).join('');
   $('pgDecks').querySelectorAll('button').forEach(b => {
     b.onclick = () => {
       state.deckIdx = +b.dataset.i;
-      $('pgDecks').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      $('pgDecks').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       renderHud();
     };
   });
@@ -335,7 +353,7 @@
   $('cDeck').onchange = e => { state.deck = e.target.checked; renderHud(); };
   $('cWin').oninput = e => { state.winCol = e.target.value; renderHud(); };
   $('cLoss').oninput = e => { state.lossCol = e.target.value; renderHud(); };
-  $('cReset').onclick = () => { state.winCol = ''; state.lossCol = ''; $('cWin').value = '#18d8b0'; $('cLoss').value = '#f020d0'; renderHud(); };
+  $('cReset').onclick = () => { state.winCol = ''; state.lossCol = ''; $('cWin').value = DEF_WIN; $('cLoss').value = DEF_LOSS; renderHud(); };
 
   $('pgCopy').onclick = async () => {
     const btn = $('pgCopy');
@@ -344,7 +362,6 @@
     setTimeout(() => { btn.textContent = t('btn_copy'); }, 1500);
   };
 
-  // Fetch latest public GitHub Release from deejayuwu/originspulse-app (source repo stays private)
   fetch('https://api.github.com/repos/deejayuwu/originspulse-app/releases/latest')
     .then(r => r.ok ? r.json() : null)
     .then(rel => {
@@ -359,7 +376,7 @@
     .catch(() => {});
 
   addEventListener('resize', () => renderHud());
-  $('pgLang').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === state.lang));
+  $('pgLang').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === state.lang)));
   applyI18n();
   renderHud();
 })();

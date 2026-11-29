@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OriginsPulse — Live Broadcast HUD & Auto W/L Tracker for Origins TCG</title>
-<meta name="description" content="OriginsPulse: Starter Free W/L HUD + Pro (€4.20 one-time, Coming Soon) with Bo3/Bo5 Tournament HUD, OBS Alerts, Deck Roulette, Mobile QR Remote & Competitive Coach for Origins TCG.">
-<meta property="og:title" content="OriginsPulse — Live HUD, Tournament Bo3/Bo5 & Coach for Origins TCG">
-<meta property="og:description" content="Starter Free + Pro (€4.20 one-time · Coming Soon): Auto EN/ES W/L, Bo3/Bo5 Tournament HUD, 4 OBS themes, !deck pop-up, Neon Roulette, Mobile QR Remote & iTero-style Coach.">
+<title>OriginsPulse — Marcador OBS, HUD Bo3/Bo5 y Coach para Origins TCG</title>
+<meta name="description" content="OriginsPulse para Windows y OBS: contador automático W/L (ES/EN), HUD de torneos Bo3/Bo5, alertas !deck, ruleta, mando móvil QR y Coach local para Origins TCG.">
+<meta property="og:title" content="OriginsPulse — Marcador OBS, Torneo Bo3/Bo5 y Coach para Origins TCG">
+<meta property="og:description" content="Starter gratis (0 €) y Pro (4,20 € pago único, beta cerrada): detección automática ES/EN, HUD Bo3/Bo5, !deck en OBS, mando móvil QR y Coach OCR local.">
 <meta property="og:image" content="https://deejayuwu.github.io/originspulse-app/assets/showcase-pro-poster.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png">
@@ -14,27 +14,22 @@
 </head>
 <body>
 
-<div class="bg-mesh" aria-hidden="true"></div>
-<div class="bg-glow g1" aria-hidden="true"></div>
-<div class="bg-glow g2" aria-hidden="true"></div>
-
-<!-- =============================================================== NAVBAR -->
-<nav class="nav">
+<nav class="nav" aria-label="Principal">
   <div class="wrap nav-in">
     <a class="brand" href="#top">
-      <img src="assets/logo.svg" alt="OriginsPulse">
-      <span class="brand-word">OriginsPulse</span>
-      <span class="ver-pill" id="navVer">v3.1.0</span>
+      <img src="assets/logo.svg" width="28" height="28" alt="">
+      <span class="brand-word">Origins<span>Pulse</span></span>
+      <span class="ver-tag" id="navVer">v3.1.1</span>
     </a>
     <div class="nav-links">
-      <a href="#playground" data-i18n="nav_play"></a>
-      <a href="#features" data-i18n="nav_feat"></a>
-      <a href="#pricing" data-i18n="nav_pricing"></a>
-      <a href="#setup" data-i18n="nav_setup"></a>
-      <a href="https://github.com/deejayuwu/originspulse-app/releases" target="_blank" rel="noopener">Releases</a>
+      <a href="#sandbox" data-i18n="nav_play"></a>
+      <a href="#demos" data-i18n="nav_demos"></a>
+      <a href="#specs" data-i18n="nav_specs"></a>
+      <a href="#editions" data-i18n="nav_editions"></a>
+      <a href="#install" data-i18n="nav_install"></a>
     </div>
     <div class="nav-actions">
-      <div class="lang-pill" role="group" aria-label="Language" id="langSeg">
+      <div class="lang-seg" role="group" aria-label="Idioma" id="langSeg">
         <button type="button" data-v="es" aria-pressed="true">ES</button>
         <button type="button" data-v="en" aria-pressed="false">EN</button>
       </div>
@@ -43,283 +38,292 @@
   </div>
 </nav>
 
-<!-- ================================================================= HERO -->
-<header class="hero" id="top">
-  <div class="wrap hero-in">
-    <div class="kicker">
-      <span class="pulse-dot"></span>
-      <span data-i18n="hero_kicker"></span>
-    </div>
-    <h1 class="hero-title" data-i18n-html="hero_title"></h1>
-    <p class="hero-sub" data-i18n="hero_sub"></p>
+<main id="top">
+  <!-- Split Hero + Live Interactive OBS Sandbox above the fold -->
+  <section class="hero" id="sandbox">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero_eyebrow"></p>
+        <h1 class="hero-title" data-i18n="hero_title"></h1>
+        <p class="hero-sub" data-i18n="hero_sub"></p>
 
-    <div class="hero-ctas">
-      <a class="btn primary lg dl-link" id="heroDl" href="https://github.com/deejayuwu/originspulse-app/releases/latest">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span data-i18n="hero_btn_dl"></span>
-      </a>
-      <a class="btn ghost lg" href="#pricing" data-i18n="hero_btn_pro"></a>
-      <a class="btn ghost lg" href="#playground" data-i18n="hero_btn_try"></a>
-    </div>
-
-    <div class="hero-meta" id="heroMeta">
-      <span data-i18n="meta_win"></span>
-      <span>·</span>
-      <span data-i18n="meta_free"></span>
-      <span>·</span>
-      <span id="metaVer">v3.1.0</span>
-    </div>
-  </div>
-</header>
-
-<!-- ======================================================== VIDEO SHOWCASE -->
-<section class="sec" id="showcase">
-  <div class="wrap">
-    <div class="vid-tabs" role="tablist" id="vidTabs">
-      <button type="button" role="tab" data-vid="free" aria-selected="true" data-i18n="vid_tab_free"></button>
-      <button type="button" role="tab" data-vid="pro" aria-selected="false" data-i18n="vid_tab_pro"></button>
-    </div>
-    <div class="video-shell">
-      <div class="video-chrome">
-        <span class="dots"><i></i><i></i><i></i></span>
-        <span class="chrome-title" id="vidBarTitle" data-i18n="vid_bar_free"></span>
-        <span class="chrome-badge" id="vidBarBadge">Starter · 0 €</span>
-      </div>
-      <div class="video-frame">
-        <video id="showcaseVid" src="assets/showcase-free.mp4" poster="assets/showcase-free-poster.png" playsinline autoplay muted loop controls preload="metadata"></video>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================= INTERACTIVE PLAYGROUND -->
-<section class="sec" id="playground">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow" data-i18n="pg_eyebrow"></span>
-      <h2 data-i18n="pg_title"></h2>
-      <p class="sec-desc" data-i18n="pg_desc"></p>
-    </div>
-
-    <div class="pg-card">
-      <!-- Live Stream Stage -->
-      <div class="stage bg-arena" id="pgStage">
-        <div class="stage-top">
-          <span class="live-pill"><i></i><span data-i18n="pg_stage_lbl"></span></span>
-          <div class="seg sm" id="pgBgSeg">
-            <button type="button" data-v="arena" aria-pressed="true" data-i18n="bg_arena"></button>
-            <button type="button" data-v="dark" aria-pressed="false" data-i18n="bg_dark"></button>
-            <button type="button" data-v="grid" aria-pressed="false" data-i18n="bg_grid"></button>
-            <button type="button" data-v="light" aria-pressed="false" data-i18n="bg_light"></button>
-          </div>
+        <div class="hero-ctas">
+          <a class="btn primary lg dl-link" id="heroDl" href="https://github.com/deejayuwu/originspulse-app/releases/latest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="hero_btn_dl"></span>
+          </a>
+          <a class="btn secondary lg" href="#editions" data-i18n="hero_btn_compare"></a>
         </div>
 
-        <div class="stage-center">
-          <!-- Authentic 4-Theme OriginsPulse HUD -->
-          <div class="hud" id="hud" data-theme="neon">
-            <div class="hud-row" id="hudRow">
-              <svg class="brush" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62 L20 31 L60 20 L140 15 Q200 11 250 4 Q300 -3 338 2 L350 -2 L372 4 Q394 9 400 31 L385 36 L399 53 L379 60 L390 75 L362 85 L262 88 Q200 91 150 97 Q100 102 62 98 L48 101 L28 95 Q7 89 0 62Z M268 -4 L326 -8 L333 -5 L276 -1Z M68 105 L128 108 L121 110 L62 107Z"/></svg>
-              <div class="band"></div>
-              <div class="score">
-                <div class="blk w" id="bW"><span class="lbl" id="lW">W</span><span class="num" id="nW" data-t="7">7</span></div>
-                <div class="blk l" id="bL"><span class="lbl" id="lL">L</span><span class="num" id="nL" data-t="3">3</span></div>
+        <dl class="hero-facts">
+          <div>
+            <dt data-i18n="fact_os_k"></dt>
+            <dd data-i18n="fact_os_v"></dd>
+          </div>
+          <div>
+            <dt data-i18n="fact_tier_k"></dt>
+            <dd data-i18n="fact_tier_v"></dd>
+          </div>
+          <div>
+            <dt data-i18n="fact_ver_k"></dt>
+            <dd id="metaVer">v3.1.1</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Real OBS Overlay Preview directly in viewport 1 -->
+      <div class="sandbox-panel" aria-label="OBS Overlay Sandbox">
+        <div class="stage bg-arena" id="pgStage">
+          <div class="stage-bar">
+            <span class="stage-tag" data-i18n="pg_stage_lbl"></span>
+            <div class="seg sm" id="pgBgSeg" role="group" aria-label="Fondo de prueba">
+              <button type="button" data-v="arena" aria-pressed="true" data-i18n="bg_arena"></button>
+              <button type="button" data-v="dark" aria-pressed="false" data-i18n="bg_dark"></button>
+              <button type="button" data-v="grid" aria-pressed="false" data-i18n="bg_grid"></button>
+              <button type="button" data-v="light" aria-pressed="false" data-i18n="bg_light"></button>
+            </div>
+          </div>
+
+          <div class="stage-center">
+            <div class="hud" id="hud" data-theme="neon">
+              <div class="hud-row" id="hudRow">
+                <svg class="brush" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62 L20 31 L60 20 L140 15 Q200 11 250 4 Q300 -3 338 2 L350 -2 L372 4 Q394 9 400 31 L385 36 L399 53 L379 60 L390 75 L362 85 L262 88 Q200 91 150 97 Q100 102 62 98 L48 101 L28 95 Q7 89 0 62Z M268 -4 L326 -8 L333 -5 L276 -1Z M68 105 L128 108 L121 110 L62 107Z"/></svg>
+                <div class="band"></div>
+                <div class="score">
+                  <div class="blk w" id="bW"><span class="lbl" id="lW">W</span><span class="num" id="nW" data-t="6">6</span></div>
+                  <div class="blk l" id="bL"><span class="lbl" id="lL">L</span><span class="num" id="nL" data-t="3">3</span></div>
+                </div>
+                <div class="plate wr" id="bR"><span class="val" id="vR"><span id="nR">67</span><span class="pct">%</span></span><span class="cap" id="lR">WR</span></div>
+                <div class="plate streak W hot" id="bS"><span class="cap" id="lS">RACHA</span><span class="val" id="nS">3W</span></div>
+                <div class="deck-plate" id="bD"><i class="deck-dot"></i><span class="deck-name" id="nD">Dracula · Discard</span></div>
               </div>
-              <div class="plate wr" id="bR"><span class="val" id="vR"><span id="nR">70</span><span class="pct">%</span></span><span class="cap" id="lR">WR</span></div>
-              <div class="plate streak W hot" id="bS"><span class="cap" id="lS">RACHA</span><span class="val" id="nS">3W</span></div>
-              <div class="deck-plate" id="bD"><i class="deck-dot"></i><span class="deck-name" id="nD">Dracula · Discard</span></div>
-            </div>
-            <div class="subrow" id="subrow"><div class="hand" id="hand"></div></div>
-          </div>
-        </div>
-
-        <!-- Match Simulation Actions -->
-        <div class="stage-actions">
-          <button type="button" class="sim-btn win" id="simWin"><span data-i18n="sim_win"></span></button>
-          <button type="button" class="sim-btn loss" id="simLoss"><span data-i18n="sim_loss"></span></button>
-          <button type="button" class="btn ghost sm" id="simUndo" data-i18n="sim_undo"></button>
-          <button type="button" class="btn ghost sm" id="simReset" data-i18n="sim_reset"></button>
-          <button type="button" class="btn ghost sm" id="simAuto" aria-pressed="false" data-i18n="sim_auto"></button>
-        </div>
-      </div>
-
-      <!-- Controls Drawer -->
-      <div class="pg-controls">
-        <div class="ctrl-block">
-          <label class="ctrl-lbl" data-i18n="pg_themes"></label>
-          <div class="theme-grid" id="pgThemes">
-            <button type="button" class="th-btn" data-v="neon" aria-pressed="true"><i class="bar neon"></i><strong>Origins Neon</strong></button>
-            <button type="button" class="th-btn" data-v="minimal" aria-pressed="false"><i class="bar minimal"></i><strong>Minimal Glass</strong></button>
-            <button type="button" class="th-btn" data-v="esports" aria-pressed="false"><i class="bar esports"></i><strong>Esports Bar</strong></button>
-            <button type="button" class="th-btn" data-v="pill" aria-pressed="false"><i class="bar pill"></i><strong>Compact Pill</strong></button>
-          </div>
-        </div>
-
-        <div class="ctrl-block">
-          <label class="ctrl-lbl" data-i18n="pg_decks"></label>
-          <div class="deck-chips" id="pgDecks"></div>
-        </div>
-
-        <div class="ctrl-grid">
-          <div class="ctrl-block">
-            <label class="ctrl-lbl" data-i18n="pg_density"></label>
-            <div class="seg" id="pgLayout">
-              <button type="button" data-v="full" aria-pressed="true" data-i18n="fmt_full"></button>
-              <button type="button" data-v="compact" aria-pressed="false" data-i18n="fmt_compact"></button>
+              <div class="subrow" id="subrow"><div class="hand" id="hand"></div></div>
             </div>
           </div>
+
+          <div class="stage-actions">
+            <button type="button" class="sim-btn win" id="simWin"><span data-i18n="sim_win"></span></button>
+            <button type="button" class="sim-btn loss" id="simLoss"><span data-i18n="sim_loss"></span></button>
+            <button type="button" class="btn secondary sm" id="simUndo" data-i18n="sim_undo"></button>
+            <button type="button" class="btn secondary sm" id="simReset" data-i18n="sim_reset"></button>
+            <button type="button" class="btn secondary sm" id="simAuto" aria-pressed="false" data-i18n="sim_auto"></button>
+          </div>
+        </div>
+
+        <div class="pg-controls">
           <div class="ctrl-block">
-            <label class="ctrl-lbl" data-i18n="pg_ovl_lang"></label>
-            <div class="seg" id="pgLang">
-              <button type="button" data-v="es" aria-pressed="true">Español</button>
-              <button type="button" data-v="en" aria-pressed="false">English</button>
+            <span class="ctrl-lbl" data-i18n="pg_themes"></span>
+            <div class="theme-grid" id="pgThemes">
+              <button type="button" class="th-btn" data-v="neon" aria-pressed="true"><i class="bar neon"></i><strong>Origins Neon</strong></button>
+              <button type="button" class="th-btn" data-v="minimal" aria-pressed="false"><i class="bar minimal"></i><strong>Minimal</strong></button>
+              <button type="button" class="th-btn" data-v="esports" aria-pressed="false"><i class="bar esports"></i><strong>Esports Bar</strong></button>
+              <button type="button" class="th-btn" data-v="pill" aria-pressed="false"><i class="bar pill"></i><strong>Compact Pill</strong></button>
             </div>
           </div>
-          <div class="ctrl-block">
-            <label class="ctrl-lbl" for="pgScale"><span data-i18n="pg_scale"></span> <b id="pgScaleV">100%</b></label>
-            <input type="range" id="pgScale" min="65" max="130" step="5" value="100">
-          </div>
-          <div class="ctrl-block">
-            <label class="ctrl-lbl" for="pgOpacity"><span data-i18n="pg_opacity"></span> <b id="pgOpacityV">100%</b></label>
-            <input type="range" id="pgOpacity" min="0" max="100" step="5" value="100">
-          </div>
-        </div>
 
-        <div class="ctrl-toggles">
-          <label class="chk"><input type="checkbox" id="cWr" checked><span data-i18n="tog_wr"></span></label>
-          <label class="chk"><input type="checkbox" id="cSt" checked><span data-i18n="tog_st"></span></label>
-          <label class="chk"><input type="checkbox" id="cPips" checked><span data-i18n="tog_pips"></span></label>
-          <label class="chk"><input type="checkbox" id="cDeck" checked><span data-i18n="tog_deck"></span></label>
-          <label class="chk colors">
-            <input type="color" id="cWin" value="#18d8b0" title="Win color">
-            <input type="color" id="cLoss" value="#f020d0" title="Loss color">
-            <button type="button" class="link-btn" id="cReset" data-i18n="btn_reset_cols"></button>
-          </label>
-        </div>
+          <div class="ctrl-block">
+            <span class="ctrl-lbl" data-i18n="pg_decks"></span>
+            <div class="deck-chips" id="pgDecks"></div>
+          </div>
 
-        <div class="url-bar">
-          <span class="url-lbl" data-i18n="pg_obs_url"></span>
-          <code id="pgUrl">http://localhost:8787/overlay?theme=neon</code>
-          <button type="button" class="btn ghost sm" id="pgCopy" data-i18n="btn_copy"></button>
+          <div class="ctrl-grid">
+            <div class="ctrl-block">
+              <span class="ctrl-lbl" data-i18n="pg_density"></span>
+              <div class="seg" id="pgLayout">
+                <button type="button" data-v="full" aria-pressed="true" data-i18n="fmt_full"></button>
+                <button type="button" data-v="compact" aria-pressed="false" data-i18n="fmt_compact"></button>
+              </div>
+            </div>
+            <div class="ctrl-block">
+              <span class="ctrl-lbl" data-i18n="pg_ovl_lang"></span>
+              <div class="seg" id="pgLang">
+                <button type="button" data-v="es" aria-pressed="true">Español</button>
+                <button type="button" data-v="en" aria-pressed="false">English</button>
+              </div>
+            </div>
+            <div class="ctrl-block">
+              <label class="ctrl-lbl" for="pgScale"><span data-i18n="pg_scale"></span><b id="pgScaleV">100%</b></label>
+              <input type="range" id="pgScale" min="65" max="130" step="5" value="100">
+            </div>
+            <div class="ctrl-block">
+              <label class="ctrl-lbl" for="pgOpacity"><span data-i18n="pg_opacity"></span><b id="pgOpacityV">100%</b></label>
+              <input type="range" id="pgOpacity" min="0" max="100" step="5" value="100">
+            </div>
+          </div>
+
+          <div class="ctrl-toggles">
+            <label class="chk"><input type="checkbox" id="cWr" checked><span data-i18n="tog_wr"></span></label>
+            <label class="chk"><input type="checkbox" id="cSt" checked><span data-i18n="tog_st"></span></label>
+            <label class="chk"><input type="checkbox" id="cPips" checked><span data-i18n="tog_pips"></span></label>
+            <label class="chk"><input type="checkbox" id="cDeck" checked><span data-i18n="tog_deck"></span></label>
+            <div class="color-picks">
+              <label class="color-lbl"><input type="color" id="cWin" aria-label="Color victoria"><span data-i18n="col_w"></span></label>
+              <label class="color-lbl"><input type="color" id="cLoss" aria-label="Color derrota"><span data-i18n="col_l"></span></label>
+              <button type="button" class="link-btn" id="cReset" data-i18n="btn_reset_cols"></button>
+            </div>
+          </div>
+
+          <div class="url-bar">
+            <span class="url-lbl" data-i18n="pg_obs_url"></span>
+            <code id="pgUrl">http://localhost:8787/overlay?theme=neon</code>
+            <button type="button" class="btn secondary sm" id="pgCopy" data-i18n="btn_copy"></button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============================================================== FEATURES -->
-<section class="sec" id="features">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow" data-i18n="ft_eyebrow"></span>
-      <h2 data-i18n="ft_title"></h2>
-    </div>
-    <div class="bento">
-      <article class="b-card hi-cyan">
-        <div class="b-ic">⚡</div>
-        <h3 data-i18n="f1_t"></h3>
-        <p data-i18n="f1_d"></p>
-      </article>
-      <article class="b-card hi-pink">
-        <div class="b-ic">🃏</div>
-        <h3 data-i18n="f2_t"></h3>
-        <p data-i18n="f2_d"></p>
-      </article>
-      <article class="b-card hi-yellow">
-        <div class="b-ic">🎨</div>
-        <h3 data-i18n="f3_t"></h3>
-        <p data-i18n="f3_d"></p>
-      </article>
-      <article class="b-card">
-        <div class="b-ic">🖥️</div>
-        <h3 data-i18n="f4_t"></h3>
-        <p data-i18n="f4_d"></p>
-      </article>
-      <article class="b-card">
-        <div class="b-ic">🎮</div>
-        <h3 data-i18n="f5_t"></h3>
-        <p data-i18n="f5_d"></p>
-      </article>
-      <article class="b-card">
-        <div class="b-ic">📊</div>
-        <h3 data-i18n="f6_t"></h3>
-        <p data-i18n="f6_d"></p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================== PRICING -->
-<section class="sec" id="pricing">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow" data-i18n="pr_eyebrow"></span>
-      <h2 data-i18n="pr_title"></h2>
-      <p class="sec-desc" data-i18n="pr_desc"></p>
-    </div>
-
-    <div class="pricing-grid two-col">
-      <article class="p-card">
-        <div class="p-head">
-          <h3 data-i18n="p1_name"></h3>
-          <span class="p-badge" data-i18n="p1_badge"></span>
+  <!-- Video Demos: Starter vs Pro -->
+  <section class="sec" id="demos">
+    <div class="wrap">
+      <div class="sec-bar">
+        <div>
+          <p class="eyebrow" data-i18n="vid_eyebrow"></p>
+          <h2 data-i18n="vid_title"></h2>
         </div>
-        <div class="p-price"><strong data-i18n="p1_price"></strong><span data-i18n="p1_sub"></span></div>
-        <ul class="p-list" data-i18n-html="p1_list"></ul>
-        <a class="btn ghost lg dl-link" href="https://github.com/deejayuwu/originspulse-app/releases/latest" data-i18n="p1_cta"></a>
-      </article>
-
-      <article class="p-card featured">
-        <div class="p-head">
-          <h3 data-i18n="p2_name"></h3>
-          <span class="p-badge hot" data-i18n="p2_badge"></span>
+        <div class="vid-tabs" role="tablist" id="vidTabs">
+          <button type="button" role="tab" data-vid="free" aria-selected="true" data-i18n="vid_tab_free"></button>
+          <button type="button" role="tab" data-vid="pro" aria-selected="false" data-i18n="vid_tab_pro"></button>
         </div>
-        <div class="p-price">
-          <strong data-i18n="p2_price"></strong>
-          <span data-i18n="p2_sub"></span>
-        </div>
-        <ul class="p-list" data-i18n-html="p2_list"></ul>
-        <button type="button" class="btn primary lg coming-btn" disabled data-i18n="p2_cta"></button>
-        <p class="p-foot" data-i18n="p2_foot"></p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- =========================================================== QUICK SETUP -->
-<section class="sec" id="setup">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow" data-i18n="st_eyebrow"></span>
-      <h2 data-i18n="st_title"></h2>
-    </div>
-    <ol class="steps-grid">
-      <li><span class="st-num">01</span><h3 data-i18n="s1_t"></h3><p data-i18n="s1_d"></p></li>
-      <li><span class="st-num">02</span><h3 data-i18n="s2_t"></h3><p data-i18n="s2_d"></p></li>
-      <li><span class="st-num">03</span><h3 data-i18n="s3_t"></h3><p data-i18n="s3_d"></p></li>
-      <li><span class="st-num">04</span><h3 data-i18n="s4_t"></h3><p data-i18n="s4_d"></p></li>
-    </ol>
-
-    <div class="cta-box">
-      <div>
-        <h3 data-i18n="cta_t"></h3>
-        <p data-i18n="cta_d"></p>
       </div>
-      <a class="btn primary lg dl-link" href="https://github.com/deejayuwu/originspulse-app/releases/latest" data-i18n="hero_btn_dl"></a>
+
+      <div class="video-shell">
+        <div class="video-meta-bar">
+          <span class="vm-title" id="vidBarTitle" data-i18n="vid_bar_free"></span>
+          <span class="vm-spec" id="vidBarBadge">Starter · 0 € · 15 s</span>
+        </div>
+        <div class="video-frame">
+          <video id="showcaseVid" width="1280" height="720" src="assets/showcase-free.mp4" poster="assets/showcase-free-poster.png" playsinline autoplay muted loop controls preload="metadata"></video>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- System Modules (3-track operational breakdown instead of 6-card emoji soup) -->
+  <section class="sec" id="specs">
+    <div class="wrap specs-layout">
+      <div class="specs-intro">
+        <p class="eyebrow" data-i18n="sp_eyebrow"></p>
+        <h2 data-i18n="sp_title"></h2>
+        <p class="sec-desc" data-i18n="sp_desc"></p>
+      </div>
+
+      <div class="spec-tracks">
+        <article class="track">
+          <div class="track-head">
+            <span class="track-num">01</span>
+            <h3 data-i18n="t1_title"></h3>
+            <code class="route-tag">/overlay</code>
+          </div>
+          <p class="track-lead" data-i18n="t1_lead"></p>
+          <ul class="track-list" data-i18n-html="t1_list"></ul>
+        </article>
+
+        <article class="track">
+          <div class="track-head">
+            <span class="track-num">02</span>
+            <h3 data-i18n="t2_title"></h3>
+            <code class="route-tag">/tournament · /alerts · /wheel · /remote</code>
+          </div>
+          <p class="track-lead" data-i18n="t2_lead"></p>
+          <ul class="track-list" data-i18n-html="t2_list"></ul>
+        </article>
+
+        <article class="track">
+          <div class="track-head">
+            <span class="track-num">03</span>
+            <h3 data-i18n="t3_title"></h3>
+            <code class="route-tag">LOCAL OCR · SQLITE / JSON</code>
+          </div>
+          <p class="track-lead" data-i18n="t3_lead"></p>
+          <ul class="track-list" data-i18n-html="t3_list"></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Starter & Pro Editions -->
+  <section class="sec" id="editions">
+    <div class="wrap">
+      <div class="sec-head-left">
+        <p class="eyebrow" data-i18n="ed_eyebrow"></p>
+        <h2 data-i18n="ed_title"></h2>
+        <p class="sec-desc" data-i18n="ed_desc"></p>
+      </div>
+
+      <div class="editions-grid">
+        <article class="ed-col">
+          <div class="ed-top">
+            <div>
+              <h3 data-i18n="e1_name"></h3>
+              <p class="ed-sub" data-i18n="e1_role"></p>
+            </div>
+            <span class="ed-tag" data-i18n="e1_badge"></span>
+          </div>
+          <div class="ed-price">
+            <strong data-i18n="e1_price"></strong>
+            <span data-i18n="e1_period"></span>
+          </div>
+          <ul class="ed-list" data-i18n-html="e1_list"></ul>
+          <a class="btn primary lg dl-link" href="https://github.com/deejayuwu/originspulse-app/releases/latest" data-i18n="e1_cta"></a>
+        </article>
+
+        <article class="ed-col pro">
+          <div class="ed-top">
+            <div>
+              <h3 data-i18n="e2_name"></h3>
+              <p class="ed-sub" data-i18n="e2_role"></p>
+            </div>
+            <span class="ed-tag gold" data-i18n="e2_badge"></span>
+          </div>
+          <div class="ed-price">
+            <strong data-i18n="e2_price"></strong>
+            <span data-i18n="e2_period"></span>
+          </div>
+          <ul class="ed-list" data-i18n-html="e2_list"></ul>
+          <div class="ed-status" data-i18n="e2_status"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Setup & Direct Download Strip -->
+  <section class="sec" id="install">
+    <div class="wrap">
+      <div class="sec-head-left">
+        <p class="eyebrow" data-i18n="st_eyebrow"></p>
+        <h2 data-i18n="st_title"></h2>
+      </div>
+
+      <ol class="steps-strip">
+        <li><span class="st-num">01</span><h3 data-i18n="s1_t"></h3><p data-i18n="s1_d"></p></li>
+        <li><span class="st-num">02</span><h3 data-i18n="s2_t"></h3><p data-i18n="s2_d"></p></li>
+        <li><span class="st-num">03</span><h3 data-i18n="s3_t"></h3><p data-i18n="s3_d"></p></li>
+        <li><span class="st-num">04</span><h3 data-i18n="s4_t"></h3><p data-i18n="s4_d"></p></li>
+      </ol>
+
+      <div class="dl-strip">
+        <div class="dl-info">
+          <strong data-i18n="dl_title"></strong>
+          <span class="dl-meta" data-i18n="dl_meta"></span>
+        </div>
+        <a class="btn primary lg dl-link" href="https://github.com/deejayuwu/originspulse-app/releases/latest" data-i18n="hero_btn_dl"></a>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand">
-      <img src="assets/logo.svg" alt="OriginsPulse">
+      <img src="assets/logo.svg" width="22" height="22" alt="">
       <span>OriginsPulse</span>
     </div>
     <p class="foot-note" data-i18n="foot_note"></p>
     <div class="foot-links">
-      <a href="#pricing" data-i18n="nav_pricing"></a>
+      <a href="#editions" data-i18n="nav_editions"></a>
       <a href="https://github.com/deejayuwu/originspulse-app/releases" target="_blank" rel="noopener">Releases</a>
-      <a href="https://github.com/deejayuwu/originspulse-app/issues" target="_blank" rel="noopener">Support</a>
+      <a href="https://github.com/deejayuwu/originspulse-app/issues" target="_blank" rel="noopener" data-i18n="foot_support"></a>
     </div>
   </div>
 </footer>
