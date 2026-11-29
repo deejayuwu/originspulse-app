@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OriginsPulse — Live Broadcast HUD & Auto W/L Tracker for Origins TCG</title>
-<meta name="description" content="OriginsPulse v3: automatic Win/Loss tracker, Broadcast Studio Suite (alerts, deck roulette, mobile QR remote) & iTero-style Competitive Coach for Origins TCG.">
-<meta property="og:title" content="OriginsPulse — Broadcast Suite & Competitive Coach for Origins TCG">
-<meta property="og:description" content="Starter Free + Pro Founders (€12.99 one-time): Auto EN/ES W/L, 4 OBS themes + TikTok 9:16, !deck chat pop-up, Neon Roulette, Mobile QR Remote & Competitive Coach.">
-<meta property="og:image" content="https://deejayuwu.github.io/originspulse-app/assets/showcase-poster.png">
+<meta name="description" content="OriginsPulse: Starter Free W/L HUD + Pro (€4.20 one-time, Coming Soon) with Bo3/Bo5 Tournament HUD, OBS Alerts, Deck Roulette, Mobile QR Remote & Competitive Coach for Origins TCG.">
+<meta property="og:title" content="OriginsPulse — Live HUD, Tournament Bo3/Bo5 & Coach for Origins TCG">
+<meta property="og:description" content="Starter Free + Pro (€4.20 one-time · Coming Soon): Auto EN/ES W/L, Bo3/Bo5 Tournament HUD, 4 OBS themes, !deck pop-up, Neon Roulette, Mobile QR Remote & iTero-style Coach.">
+<meta property="og:image" content="https://deejayuwu.github.io/originspulse-app/assets/showcase-pro-poster.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png">
 <link rel="stylesheet" href="styles.css">
@@ -24,7 +24,7 @@
     <a class="brand" href="#top">
       <img src="assets/logo.svg" alt="OriginsPulse">
       <span class="brand-word">OriginsPulse</span>
-      <span class="ver-pill" id="navVer">v3.0.0</span>
+      <span class="ver-pill" id="navVer">v3.1.0</span>
     </a>
     <div class="nav-links">
       <a href="#playground" data-i18n="nav_play"></a>
@@ -67,7 +67,7 @@
       <span>·</span>
       <span data-i18n="meta_free"></span>
       <span>·</span>
-      <span id="metaVer">v3.0.0</span>
+      <span id="metaVer">v3.1.0</span>
     </div>
   </div>
 </header>
@@ -75,14 +75,18 @@
 <!-- ======================================================== VIDEO SHOWCASE -->
 <section class="sec" id="showcase">
   <div class="wrap">
+    <div class="vid-tabs" role="tablist" id="vidTabs">
+      <button type="button" role="tab" data-vid="free" aria-selected="true" data-i18n="vid_tab_free"></button>
+      <button type="button" role="tab" data-vid="pro" aria-selected="false" data-i18n="vid_tab_pro"></button>
+    </div>
     <div class="video-shell">
       <div class="video-chrome">
         <span class="dots"><i></i><i></i><i></i></span>
-        <span class="chrome-title" data-i18n="vid_bar"></span>
-        <span class="chrome-badge">1080p · Remotion</span>
+        <span class="chrome-title" id="vidBarTitle" data-i18n="vid_bar_free"></span>
+        <span class="chrome-badge" id="vidBarBadge">Starter · 0 €</span>
       </div>
       <div class="video-frame">
-        <video id="showcaseVid" src="assets/showcase.mp4" poster="assets/showcase-poster.png" playsinline autoplay muted loop controls preload="metadata"></video>
+        <video id="showcaseVid" src="assets/showcase-free.mp4" poster="assets/showcase-free-poster.png" playsinline autoplay muted loop controls preload="metadata"></video>
       </div>
     </div>
   </div>
@@ -253,7 +257,7 @@
       <p class="sec-desc" data-i18n="pr_desc"></p>
     </div>
 
-    <div class="pricing-grid">
+    <div class="pricing-grid two-col">
       <article class="p-card">
         <div class="p-head">
           <h3 data-i18n="p1_name"></h3>
@@ -270,23 +274,12 @@
           <span class="p-badge hot" data-i18n="p2_badge"></span>
         </div>
         <div class="p-price">
-          <s class="p-old">17,99 €</s>
           <strong data-i18n="p2_price"></strong>
           <span data-i18n="p2_sub"></span>
         </div>
         <ul class="p-list" data-i18n-html="p2_list"></ul>
-        <a class="btn primary lg pro-buy-link" href="https://github.com/deejayuwu/originspulse-app/releases/latest" data-i18n="p2_cta"></a>
+        <button type="button" class="btn primary lg coming-btn" disabled data-i18n="p2_cta"></button>
         <p class="p-foot" data-i18n="p2_foot"></p>
-      </article>
-
-      <article class="p-card">
-        <div class="p-head">
-          <h3 data-i18n="p3_name"></h3>
-          <span class="p-badge" data-i18n="p3_badge"></span>
-        </div>
-        <div class="p-price"><strong data-i18n="p3_price"></strong><span data-i18n="p3_sub"></span></div>
-        <ul class="p-list" data-i18n-html="p3_list"></ul>
-        <a class="btn ghost lg" href="https://github.com/deejayuwu/originspulse-app/issues/new?title=Custom+HUD+Request" target="_blank" rel="noopener" data-i18n="p3_cta"></a>
       </article>
     </div>
   </div>

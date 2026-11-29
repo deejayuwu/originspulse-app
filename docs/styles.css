@@ -371,9 +371,26 @@ input[type=range]{width:100%;accent-color:var(--cyan);cursor:pointer}
 }
 
 
-/* Pricing Grid */
-.pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
-@media (max-width:880px){.pricing-grid{grid-template-columns:1fr}}
+/* Video Switcher Tabs (Starter vs Pro) */
+.vid-tabs{display:flex;justify-content:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.vid-tabs button{
+  padding:9px 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);
+  color:var(--mut);font:700 13px/1 'Oswald',sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  cursor:pointer;transition:all .14s;
+}
+.vid-tabs button[aria-selected="true"]{
+  background:linear-gradient(100deg,var(--cyan),var(--cyan-l));color:var(--ink);border-color:var(--cyan-l);
+  box-shadow:0 6px 20px rgba(24,216,176,.28);
+}
+.vid-tabs button[data-vid="pro"][aria-selected="true"]{
+  background:linear-gradient(100deg,var(--yellow),var(--cyan-l));border-color:var(--yellow);
+  box-shadow:0 6px 22px rgba(248,248,64,.28);
+}
+
+/* Pricing Grid (2 clean centered tiers: Starter 0€ & Pro 4,20€ Coming Soon) */
+.pricing-grid.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:860px;margin:0 auto;align-items:stretch}
+@media (max-width:760px){.pricing-grid.two-col{grid-template-columns:1fr}}
+.coming-btn{opacity:.88;cursor:not-allowed;filter:saturate(.9)}
 .p-card{
   display:flex;flex-direction:column;gap:14px;padding:24px 22px;border-radius:16px;
   background:var(--surface);border:1px solid var(--line);

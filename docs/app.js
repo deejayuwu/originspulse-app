@@ -5,15 +5,18 @@
   const I18N = {
     es: {
       nav_play: 'Probar HUD', nav_video: 'Showcase', nav_feat: 'Funciones', nav_pricing: 'Planes', nav_setup: 'Instalación', nav_dl: 'Descargar',
-      hero_kicker: 'STARTER GRATIS + SUITE PRO & COACH · WINDOWS · OBS WEBSOCKET v5',
-      hero_title: 'EL HUD BROADCAST Y COACH IA PARA <span class="grad">ORIGINS TCG</span>',
-      hero_sub: 'Detecta automáticamente victorias/derrotas (ES/EN), despliega alertas !deck, ruleta neón y mando móvil por QR en OBS, y analiza tus partidas como iTero (rivales, localizaciones y barreras 20/40).',
+      hero_kicker: 'STARTER GRATIS + PRO 4,20 € (COMING SOON) · WINDOWS · OBS',
+      hero_title: 'EL HUD BROADCAST, TORNEOS Y COACH PARA <span class="grad">ORIGINS TCG</span>',
+      hero_sub: 'Detecta automáticamente victorias/derrotas (ES/EN), incluye HUD profesional de Torneos Bo3/Bo5, alertas !deck, ruleta neón, mando móvil por QR y Coach competitivo estilo iTero.',
       hero_btn_dl: 'Descargar Starter Gratis (.exe)',
-      hero_btn_pro: 'Ver Pro Founders (12,99 €)',
+      hero_btn_pro: 'Ver Pro (4,20 € · Coming Soon)',
       hero_btn_try: 'Probar HUD en vivo',
       meta_win: 'Windows 10 / 11 · Sin Python',
-      meta_free: 'Starter 0 € · Pro 12,99 € pago único',
-      vid_bar: 'Tráiler oficial · OriginsPulse v3.0',
+      meta_free: 'Starter 0 € · Pro 4,20 € pago único (Coming Soon)',
+      vid_tab_free: '▶ Vídeo Starter (Gratis)',
+      vid_tab_pro: '★ Vídeo Pro (4,20 € · Coming Soon)',
+      vid_bar_free: 'Tráiler Starter Gratis · OriginsPulse v3.1',
+      vid_bar_pro: 'Tráiler OriginsPulse Pro (4,20 € · Coming Soon)',
       pg_eyebrow: 'SANDBOX INTERACTIVO',
       pg_title: 'Pruébalo aquí mismo, sin instalar nada',
       pg_desc: 'Cambia entre los 4 temas broadcast, simula victorias o derrotas, cambia de Líder Legendario y personaliza colores y opacidad igual que en tu directo.',
@@ -31,27 +34,24 @@
       f1_d: 'Reconoce ¡VICTORIA! / ¡DERROTA! y VICTORY! / DEFEAT! desde el minuto uno con forma IoU + acento neón, gestor de plantillas y probador con capturas.',
       f2_t: 'Coach Competitivo estilo iTero (OCR en partida)',
       f2_d: 'Lee Rival, Legendary rival, Localizaciones y Barreras 20/40 en vivo: memoria de rivales, matriz de matchups, versionado v1 vs v2, calculadora de 25 cartas y Macro Insights anti-tilt.',
-      f3_t: 'Studio Pro: !deck pop-up, Ruleta Neón y Alertas OBS',
-      f3_d: 'Los viewers escriben !deck y tu mazo se desliza 12 s en pantalla. Incluye Ruleta Neón de mazos, alertas de racha 3W/5W/PB, logo de tu canal y HUD vertical 9:16 para TikTok Live.',
+      f3_t: 'HUD de Torneos Bo3/Bo5 + Alertas y Ruleta OBS',
+      f3_d: 'Marcador broadcast profesional de torneos Bo3 y Bo5 con Match Point y auto-score, pop-up !deck desde el chat, Ruleta Neón de mazos, logo propio y HUD vertical 9:16 para TikTok Live.',
       f4_t: 'Mando Móvil QR (Stream Deck gratis)',
       f4_d: 'Escanea el código QR desde tu móvil o tablet en Wi-Fi para controlar marcador, pop-up !deck, ruleta, clips OBS y cambio de mazo sin gastar 150 € en hardware.',
       f5_t: 'OBS Triggers: Auto-Hide, Auto-Clip y Efecto Meme',
       f5_d: 'Oculta el HUD automáticamente cuando sales a los menús, guarda OBS Replay Buffer al encadenar victorias y dispara filtros de cámara en derrotas.',
       f6_t: 'Fábrica de Contenido Post-Stream (YouTube / X / Discord)',
       f6_d: 'Capítulos de YouTube con timestamps en 1 clic, tarjetas PNG 16:9 y 9:16, generador de miniaturas 720p y publicación automática en Discord Webhook.',
-      pr_eyebrow: 'SIN SUSCRIPCIONES · PAGO ÚNICO DE POR VIDA',
-      pr_title: 'Empieza gratis hoy, desbloquea Pro cuando quieras',
-      pr_desc: 'Starter ya luce espectacular en tu directo. Pro añade el Studio Broadcast completo y el Coach competitivo por menos que 3 subs de Twitch.',
+      pr_eyebrow: 'SIMPLE · SIN SUSCRIPCIONES',
+      pr_title: 'Starter gratis para siempre · Pro por solo 4,20 €',
+      pr_desc: 'Descarga Starter hoy gratis. La versión Pro está en beta cerrada en directo con Chechazo y abrirá pagos muy pronto.',
       p1_name: 'Starter', p1_badge: 'Gratis', p1_price: '0 €', p1_sub: 'para siempre',
-      p1_list: '<li>Auto-detector W/L (ES + EN)</li><li>Tema Origins Neon completo con animaciones</li><li>Mazo manual, racha, % WR y últimas 10</li><li>Atajos globales de teclado + Tray</li><li class="dim">Incluye micro-badge discreto OriginsPulse</li>',
-      p1_cta: 'Descargar gratis',
-      p2_name: 'Pro Founders', p2_badge: 'Lanzamiento -28%', p2_price: '12,99 €', p2_sub: 'pago único',
-      p2_list: '<li><strong>Sin marca de agua + tu logo en el HUD</strong></li><li>4 temas + colores custom + HUD Vertical TikTok 9:16 + ECG Pulse</li><li><strong>Coach estilo iTero:</strong> OCR Rival, Localizaciones, Barreras 20/40, v1/v2 y Macro Insights</li><li><strong>Studio OBS:</strong> pop-up !deck del chat, Ruleta Neón, Alertas 3W/5W y Mando Móvil QR</li><li>OBS Auto-Hide, Replay Buffer, Capítulos YouTube, Session Cards PNG y Discord</li><li>Actualizaciones v3.x incluidas para siempre</li>',
-      p2_cta: 'Desbloquear Pro Founders (12,99 €)',
-      p2_foot: 'Licencia inmediata vía LemonSqueezy · Funciona offline tras activar',
-      p3_name: 'Custom / Torneo', p3_badge: 'A medida', p3_price: '49 €+', p3_sub: 'por encargo',
-      p3_list: '<li>Incluye licencia OriginsPulse Pro de por vida</li><li>Tema exclusivo diseñado con tu logo y branding</li><li>Modo torneo / patrocinadores y animaciones únicas</li><li>Soporte directo para tu canal o evento</li>',
-      p3_cta: 'Pedir HUD a medida',
+      p1_list: '<li>Auto-detector W/L (ES + EN) de fábrica</li><li>Tema Origins Neon completo con animaciones</li><li>Mazo manual, racha, % WR y últimas 10</li><li>Atajos globales de teclado + bandeja Windows</li><li class="dim">Incluye micro-badge discreto OriginsPulse</li>',
+      p1_cta: 'Descargar Starter gratis',
+      p2_name: 'OriginsPulse Pro', p2_badge: 'Coming Soon', p2_price: '4,20 €', p2_sub: 'pago único',
+      p2_list: '<li><strong>Sin marca de agua + logo propio en el HUD</strong></li><li><strong>HUD de Torneos Bo3 / Bo5</strong> incluido con Match Point y auto-sync</li><li>4 temas + colores custom + HUD Vertical TikTok 9:16 + ECG Pulse</li><li><strong>Coach estilo iTero:</strong> OCR Rival, Localizaciones, Barreras 20/40, v1/v2 y Macro Insights</li><li><strong>Studio OBS:</strong> pop-up !deck del chat, Ruleta Neón, Alertas 3W/5W y Mando Móvil QR</li><li>OBS Auto-Hide, Replay Buffer, Capítulos YouTube, Session Cards PNG y Discord</li>',
+      p2_cta: 'Coming Soon · Próximamente (4,20 €)',
+      p2_foot: 'Actualmente en beta cerrada con Chechazo · Pago único sin cuotas cuando abra',
       st_eyebrow: 'EN MENOS DE 60 SEGUNDOS',
       st_title: 'Configuración guiada en 4 pasos',
       s1_t: 'Instala sin complicaciones', s1_d: 'Ejecuta OriginsPulse-Setup.exe. No pide administrador ni Python.',
@@ -64,15 +64,18 @@
     },
     en: {
       nav_play: 'Live Sandbox', nav_video: 'Showcase', nav_feat: 'Features', nav_pricing: 'Pricing', nav_setup: 'Setup', nav_dl: 'Download',
-      hero_kicker: 'FREE STARTER + PRO SUITE & COACH · WINDOWS · OBS WEBSOCKET v5',
-      hero_title: 'THE BROADCAST HUD & AI COACH FOR <span class="grad">ORIGINS TCG</span>',
-      hero_sub: 'Auto-tracks EN/ES wins & losses, fires chat-triggered !deck pop-ups, Neon Deck Roulette & Mobile QR Remote in OBS, and coaches your climb iTero-style (opponents, Locations & 20/40 Barriers).',
+      hero_kicker: 'FREE STARTER + PRO €4.20 (COMING SOON) · WINDOWS · OBS',
+      hero_title: 'LIVE HUD, TOURNAMENT BO3/BO5 & COACH FOR <span class="grad">ORIGINS TCG</span>',
+      hero_sub: 'Auto-tracks EN/ES wins & losses, includes a live Bo3/Bo5 Tournament Broadcast HUD, chat !deck pop-ups, Neon Roulette, Mobile QR Remote & iTero-style Coach.',
       hero_btn_dl: 'Download Free Starter (.exe)',
-      hero_btn_pro: 'See Pro Founders (€12.99)',
+      hero_btn_pro: 'See Pro (€4.20 · Coming Soon)',
       hero_btn_try: 'Try Live HUD Sandbox',
       meta_win: 'Windows 10 / 11 · No Python required',
-      meta_free: 'Free Starter · €12.99 one-time Pro',
-      vid_bar: 'Official Launch Showcase · OriginsPulse v3.0',
+      meta_free: 'Free Starter · €4.20 one-time Pro (Coming Soon)',
+      vid_tab_free: '▶ Free Starter Trailer',
+      vid_tab_pro: '★ Pro Trailer (€4.20 · Coming Soon)',
+      vid_bar_free: 'Free Starter Showcase · OriginsPulse v3.1',
+      vid_bar_pro: 'OriginsPulse Pro Showcase (€4.20 · Coming Soon)',
       pg_eyebrow: 'INTERACTIVE PLAYGROUND',
       pg_title: 'Test-drive the real overlay right here',
       pg_desc: 'Switch between all 4 broadcast themes, simulate wins & losses, swap Legendary Leaders, and tweak colors & opacity live before downloading.',
@@ -90,27 +93,24 @@
       f1_d: 'Recognizes VICTORY! / DEFEAT! and ¡VICTORIA! / ¡DERROTA! immediately via shape IoU + neon glow verification, plus Visual Template Manager.',
       f2_t: 'iTero-Style Competitive Coach (Live Match OCR)',
       f2_d: 'Reads Opponents, enemy Legendaries, Locations & 20/40 Barriers live: Opponent Memory, Matchup Matrix, v1 vs v2 Deck Diff, 25-card draw odds & Anti-Tilt Macro Insights.',
-      f3_t: 'Studio Pro: !deck Pop-up, Neon Roulette & OBS Alerts',
-      f3_d: 'Viewers type !deck to slide your live decklist on screen for 12s. Includes Neon Deck Roulette, 3W/5W/PB streak alerts, custom channel logo & 9:16 TikTok Vertical HUD.',
+      f3_t: 'Bo3/Bo5 Tournament HUD + Alerts & Neon Roulette',
+      f3_d: 'Pro tournament scoreboard for Bo3 & Bo5 series with Match Point and auto-score, chat !deck pop-ups, Neon Deck Roulette, custom logo & 9:16 TikTok Vertical HUD.',
       f4_t: 'Mobile QR Remote (Free Stream Deck)',
       f4_d: 'Scan the QR code from your phone or tablet on Wi-Fi to trigger wins, !deck pop-ups, roulette spins, OBS clips & deck switches without buying $150 hardware.',
       f5_t: 'OBS Triggers: Auto-Hide, Auto-Clip & Meme Filter',
       f5_d: 'Automatically hides your HUD in menus, triggers OBS Replay Buffer on win streaks, and toggles webcam filters on defeat.',
       f6_t: 'Post-Stream Content Factory (YouTube / X / Discord)',
       f6_d: '1-click timestamped YouTube Chapters, 16:9 & 9:16 PNG Session Cards, 720p Thumbnail generator, and automatic Discord Webhook recaps.',
-      pr_eyebrow: 'NO SUBSCRIPTIONS · ONE-TIME LIFETIME UNLOCK',
-      pr_title: 'Start free today, unlock Pro anytime',
-      pr_desc: 'Starter already looks broadcast-ready on stream. Pro unlocks the full Studio Suite & iTero-style Coach for less than 3 Twitch subs.',
+      pr_eyebrow: 'SIMPLE · NO SUBSCRIPTIONS',
+      pr_title: 'Starter free forever · Pro for just €4.20',
+      pr_desc: 'Download Starter free today. Pro is currently in live closed beta with Chechazo and checkout opens soon.',
       p1_name: 'Starter', p1_badge: 'Free', p1_price: '€0', p1_sub: 'forever',
-      p1_list: '<li>Auto W/L detector (EN + ES)</li><li>Full Origins Neon theme with animations</li><li>Manual deck label, streak, WR% & last 10</li><li>Windows global hotkeys + System Tray</li><li class="dim">Includes subtle integrated OriginsPulse badge</li>',
-      p1_cta: 'Download Free',
-      p2_name: 'Pro Founders', p2_badge: 'Launch -28%', p2_price: '€12.99', p2_sub: 'one-time',
-      p2_list: '<li><strong>Watermark-free + custom channel logo in HUD</strong></li><li>All 4 themes + custom colors + 9:16 TikTok Vertical + ECG Pulse</li><li><strong>iTero-Style Coach:</strong> Opponent/Location/Barrier OCR, v1/v2 Deck Diff & Macro Insights</li><li><strong>OBS Studio:</strong> chat !deck pop-up, Neon Roulette, 3W/5W Alerts & Mobile QR Remote</li><li>OBS Auto-Hide, Replay Buffer, YouTube Chapters, PNG Cards & Discord Webhook</li><li>All v3.x updates included forever</li>',
-      p2_cta: 'Unlock Pro Founders (€12.99)',
-      p2_foot: 'Instant LemonSqueezy license key · Works offline after activation',
-      p3_name: 'Custom / Tournament', p3_badge: 'Bespoke', p3_price: '€49+', p3_sub: 'commission',
-      p3_list: '<li>Includes lifetime OriginsPulse Pro license</li><li>Bespoke theme crafted with your channel logo & colors</li><li>Tournament / sponsor overlays & custom animations</li><li>Direct Discord support for your stream or event</li>',
-      p3_cta: 'Request Custom HUD',
+      p1_list: '<li>Auto W/L detector (EN + ES) out of the box</li><li>Full Origins Neon theme with animations</li><li>Manual deck label, streak, WR% & last 10</li><li>Windows global hotkeys + System Tray</li><li class="dim">Includes subtle integrated OriginsPulse badge</li>',
+      p1_cta: 'Download Starter Free',
+      p2_name: 'OriginsPulse Pro', p2_badge: 'Coming Soon', p2_price: '€4.20', p2_sub: 'one-time',
+      p2_list: '<li><strong>Watermark-free + custom channel logo in HUD</strong></li><li><strong>Bo3 / Bo5 Tournament HUD</strong> included with Match Point & auto-sync</li><li>All 4 themes + custom colors + 9:16 TikTok Vertical + ECG Pulse</li><li><strong>iTero-Style Coach:</strong> Opponent/Location/Barrier OCR, v1/v2 Deck Diff & Macro Insights</li><li><strong>OBS Studio:</strong> chat !deck pop-up, Neon Roulette, 3W/5W Alerts & Mobile QR Remote</li><li>OBS Auto-Hide, Replay Buffer, YouTube Chapters, PNG Cards & Discord Webhook</li>',
+      p2_cta: 'Coming Soon (€4.20 one-time)',
+      p2_foot: 'Currently in live closed beta with Chechazo · One-time lifetime unlock when open',
       st_eyebrow: 'READY IN 60 SECONDS',
       st_title: 'Guided 4-step setup wizard',
       s1_t: 'One-click install', s1_d: 'Run OriginsPulse-Setup.exe. No admin privileges or Python needed.',
@@ -250,9 +250,27 @@
     $('pgUrl').textContent = 'http://localhost:8787/overlay?' + q.toString();
   }
 
+  // Dual Video Switcher (Free Starter vs Pro 4,20€ Coming Soon)
+  let activeVid = 'free';
+  function setShowcaseVideo(kind){
+    activeVid = kind === 'pro' ? 'pro' : 'free';
+    const tabs = $('vidTabs');
+    if (tabs) tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.vid === activeVid)));
+    const vid = $('showcaseVid');
+    if (vid){
+      vid.src = activeVid === 'pro' ? 'assets/showcase-pro.mp4' : 'assets/showcase-free.mp4';
+      vid.poster = activeVid === 'pro' ? 'assets/showcase-pro-poster.png' : 'assets/showcase-free-poster.png';
+      vid.load();
+      vid.play().catch(() => {});
+    }
+    if ($('vidBarTitle')) $('vidBarTitle').textContent = t(activeVid === 'pro' ? 'vid_bar_pro' : 'vid_bar_free');
+    if ($('vidBarBadge')) $('vidBarBadge').textContent = activeVid === 'pro' ? 'Pro · 4,20 € Coming Soon' : 'Starter · 0 €';
+  }
+  if ($('vidTabs')) $('vidTabs').querySelectorAll('button').forEach(b => { b.onclick = () => setShowcaseVideo(b.dataset.vid); });
+
   // Bind UI controls
   $('langSeg').querySelectorAll('button').forEach(b => {
-    b.onclick = () => { uiLang = b.dataset.v; state.lang = uiLang; $('pgLang').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === state.lang)); applyI18n(); renderHud(); };
+    b.onclick = () => { uiLang = b.dataset.v; state.lang = uiLang; $('pgLang').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === state.lang)); applyI18n(); setShowcaseVideo(activeVid); renderHud(); };
   });
   $('pgThemes').querySelectorAll('button').forEach(b => {
     b.onclick = () => {
