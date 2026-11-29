@@ -1,6 +1,9 @@
-/* OriginsPulse Showcase Landing — Bilingual i18n, Live Overlay Sandbox & GitHub Release Sync */
+/* OriginsPulse Landing — 100% Free Community Edition, Donations & Coach Closed Beta */
 (() => {
   const $ = id => document.getElementById(id);
+
+  // Set your Ko-fi / Buy Me a Coffee / PayPal / GitHub Sponsors URL here when ready:
+  const DONATE_URL = '';
 
   function cssToken(name){
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -8,122 +11,130 @@
 
   const I18N = {
     es: {
-      nav_play: 'Sandbox', nav_demos: 'Vídeos', nav_specs: 'Módulos', nav_editions: 'Starter y Pro', nav_install: 'Instalación', nav_dl: 'Descargar .exe',
-      hero_eyebrow: 'WINDOWS 10/11 · OBS WEBSOCKET · EN / ES',
-      hero_title: 'Marcador automático, HUD de torneo Bo3/Bo5 y Coach para Origins TCG.',
-      hero_sub: 'Lee el cartel de victoria o derrota directo desde OBS sin tocar el teclado. Incluye marcador de torneos Bo3/Bo5, alertas en vivo y lectura local de rivales, localizaciones y barreras 20/40.',
-      hero_btn_dl: 'Descargar Starter (.exe)',
-      hero_btn_compare: 'Comparar Starter y Pro',
+      nav_play: 'Sandbox', nav_demos: 'Demo', nav_specs: 'Funciones', nav_support: 'Donaciones y Coach', nav_install: 'Instalación', nav_dl: 'Descargar gratis',
+      hero_eyebrow: '100 % GRATIS · WINDOWS 10/11 · OBS WEBSOCKET · EN / ES',
+      hero_title: 'Marcador automático, HUD de torneo Bo3/Bo5 y Studio OBS gratis para Origins TCG.',
+      hero_sub: 'Una sola versión 100 % gratuita, sin marca de agua ni suscripciones. Lee victorias y derrotas directo desde OBS, incluye 4 temas, marcador de torneos Bo3/Bo5, alertas !deck y ruleta. Proyecto comunitario mantenido con donaciones voluntarias.',
+      hero_btn_dl: 'Descargar gratis (.exe)',
+      hero_btn_donate: 'Apoyar con una donación',
       fact_os_k: 'Requisitos', fact_os_v: 'Windows 10/11 · Sin Python',
-      fact_tier_k: 'Modelo', fact_tier_v: 'Starter 0 € · Pro 4,20 € único',
-      fact_ver_k: 'Versión',
+      fact_model_k: 'Acceso', fact_model_v: '100 % Gratis · Donaciones',
+      fact_coach_k: 'Coach', fact_coach_v: 'Pruebas cerradas (Creadores y Pros)',
       pg_stage_lbl: 'OBS PREVIEW · INTERACTIVO',
       bg_arena: 'Tablero', bg_dark: 'Oscuro', bg_grid: 'Rejilla', bg_light: 'Claro',
       sim_win: '+1 Victoria', sim_loss: '+1 Derrota', sim_undo: 'Deshacer', sim_reset: 'Reiniciar', sim_auto: 'Auto',
-      pg_themes: 'Tema visual', pg_decks: 'Mazo / Líder Legendario',
+      pg_themes: 'Tema visual (todos gratis)', pg_decks: 'Mazo / Líder Legendario',
       pg_density: 'Formato', fmt_full: 'Completo', fmt_compact: 'Compacto',
       pg_ovl_lang: 'Idioma del overlay', pg_scale: 'Escala', pg_opacity: 'Fondo',
       tog_wr: 'Win Rate (%)', tog_st: 'Racha', tog_pips: 'Últimas 10', tog_deck: 'Mazo activo',
       col_w: 'W', col_l: 'L', btn_reset_cols: 'Restaurar',
       pg_obs_url: 'URL OBS:', btn_copy: 'Copiar', btn_copied: 'Copiado',
-      vid_eyebrow: 'GRABADO SOBRE EL PRODUCTO',
-      vid_title: 'Starter y Pro en funcionamiento',
-      vid_tab_free: 'Starter (0 €)',
-      vid_tab_pro: 'Pro (4,20 € · Beta)',
-      vid_bar_free: 'Demo Starter · Auto-detector W/L y tema Origins Neon',
-      vid_bar_pro: 'Demo Pro · Torneo Bo3/Bo5, Studio OBS y Coach local',
+      vid_eyebrow: 'TODO EN UNA SOLA VERSIÓN',
+      vid_title: 'OriginsPulse en funcionamiento',
+      vid_badge: '100 % GRATIS · SIN MARCA DE AGUA',
+      vid_bar_title: 'Demo completa · Auto-detector W/L, 4 temas, Torneo Bo3/Bo5 y Studio OBS',
+      vid_bar_spec: 'Windows + OBS · 100 % Local · 20 s',
       sp_eyebrow: 'ARQUITECTURA LOCAL',
-      sp_title: 'Tres bloques, cero nube y control total desde OBS',
-      sp_desc: 'OriginsPulse corre como servidor local en Windows y se integra como dock y fuentes de navegador en OBS sin subir capturas ni cuentas a terceros.',
-      t1_title: 'Detector y HUD principal',
-      t1_lead: 'Identifica ¡VICTORIA! / ¡DERROTA! y VICTORY! / DEFEAT! de fábrica mediante forma IoU + acento de color.',
-      t1_list: '<li>4 estilos broadcast + formato vertical 9:16 para TikTok Live</li><li>Detección automática de mazo y Líder Legendario en selección</li><li>Gestor visual de plantillas y probador con capturas</li><li>Atajos globales de Windows + comandos de chat en Twitch</li>',
+      sp_title: 'Sin nube, sin cuentas y control total desde OBS',
+      sp_desc: 'OriginsPulse corre como servidor local en Windows y se integra como dock y fuentes de navegador en OBS sin subir tus capturas ni credenciales a terceros.',
+      t1_title: 'Detector automático y HUD principal',
+      t1_lead: 'Identifica ¡VICTORIA! / ¡DERROTA! y VICTORY! / DEFEAT! de fábrica directo desde tu captura de OBS.',
+      t1_list: '<li>4 estilos broadcast (Origins Neon, Minimal, Esports Bar y Pill) + formato TikTok 9:16</li><li>Sin marca de agua, logo propio de tu canal, colores a medida y gráfica ECG Pulse</li><li>Detección automática de mazo y Líder Legendario (Auto-Deck) + gestor de plantillas</li><li>Atajos globales de Windows, comandos Twitch (!w, !l, !undo, !reset, !deck) y Stream Deck</li>',
       t2_title: 'Torneos Bo3/Bo5 y Studio OBS',
-      t2_lead: 'Pensado para directos de torneo y comunidad sin hardware externo.',
-      t2_list: '<li>Marcador Bo3 y Bo5 con Match Point, Decider y auto-sync W/L</li><li>Pop-up !deck de 12 s en OBS activado por viewers del chat</li><li>Ruleta de mazos en OBS y mando táctil desde el móvil por QR</li><li>Triggers OBS: ocultar en menús, Replay Buffer y filtro en derrota</li>',
-      t3_title: 'Coach competitivo local (OCR)',
-      t3_lead: 'Lee la partida directamente de tu fuente OBS mientras juegas y guarda tu histórico en disco.',
-      t3_list: '<li>OCR de Rival, Legendary rival, 3 Localizaciones y Barreras 20/40</li><li>Memoria de rivales y notas tácticas automáticas al cruzarlos</li><li>Matriz de matchups, versionado de mazos (v1 vs v2) y robo en 25 cartas</li><li>Capítulos de YouTube, tarjetas PNG 16:9 / 9:16 y webhook de Discord</li>',
-      ed_eyebrow: 'DOS VERSIONES · SIN CUOTAS MENSUALES',
-      ed_title: 'Starter gratis siempre. Pro por 4,20 € pago único.',
-      ed_desc: 'Starter está disponible hoy mismo. La versión Pro está en beta cerrada en directo con Chechazo y abrirá pago único en breve.',
-      e1_name: 'Starter', e1_role: 'Para llevar tu marcador automático en directo', e1_badge: 'DISPONIBLE',
-      e1_price: '0 €', e1_period: 'para siempre',
-      e1_list: '<li>Auto-detector W/L (ES + EN) listo de fábrica</li><li>Tema Origins Neon completo con animaciones y racha</li><li>Etiqueta de mazo, % WR y tira de últimas 10 partidas</li><li>Atajos globales de teclado, Twitch chat y bandeja Windows</li><li class="note">Incluye micro-etiqueta discreta de OriginsPulse en el HUD</li>',
-      e1_cta: 'Descargar Starter (.exe)',
-      e2_name: 'OriginsPulse Pro', e2_role: 'Torneos Bo3/Bo5, Studio OBS y Coach OCR', e2_badge: 'BETA CERRADA',
-      e2_price: '4,20 €', e2_period: 'pago único · sin suscripción',
-      e2_list: '<li><strong>Sin marca de agua</strong> y soporte para el logo de tu canal en el HUD</li><li><strong>HUD de Torneos Bo3 / Bo5</strong> (/tournament) con Match Point y auto-score</li><li>4 temas, colores a medida, formato TikTok 9:16 y gráfica ECG Pulse</li><li><strong>Coach OCR local:</strong> memoria de rivales, matchups, v1/v2 y barreras 20/40</li><li><strong>Studio OBS:</strong> !deck en pantalla, ruleta, alertas 3W/5W y mando móvil QR</li><li>Auto-Hide en OBS, Replay Buffer, capítulos YouTube, tarjetas PNG y Discord</li>',
-      e2_status: 'En pruebas en directo con Chechazo. Pago único de 4,20 € en cuanto termine la beta (las claves Founder ya se activan en Ajustes).',
+      t2_lead: 'Todo lo necesario para directos de torneo y comunidad sin hardware externo.',
+      t2_list: '<li>Marcador Bo3 y Bo5 en vivo con Match Point, Decider y auto-score sincronizado</li><li>Pop-up !deck de 12 s en OBS activado por viewers del chat y banners de cambio de mazo</li><li>Ruleta de mazos en OBS y mando táctil desde el móvil por código QR en tu Wi-Fi</li><li>Triggers OBS (Auto-Hide en menús, Replay Buffer, filtro en derrota), YouTube, PNG y Discord</li>',
+      t3_title: 'Coach competitivo local',
+      t3_tag: 'BETA CERRADA · CREADORES Y PROS',
+      t3_lead: 'Actualmente en pruebas cerradas junto a creadores de contenido y jugadores pros para recopilar datos reales de partidas y afinar las lecturas antes de abrirlo a toda la comunidad.',
+      t3_list: '<li><strong>Scouting en vivo y memoria de rivales:</strong> reconoce al rival y su Líder al empezar y saca tu historial previo y notas privadas</li><li><strong>Matchups y Localizaciones:</strong> descubre contra qué Líderes Legendarios y en qué zonas del tablero ganas o pierdes más</li><li><strong>Lectura de ritmo y barreras:</strong> analiza partidas rápidas vs largas, fatiga en sesiones largas, rachas frías y cierre 20+20 / 20+40</li><li><strong>Recopilación calibrada:</strong> validado en directo en distintos monitores y torneos para garantizar lecturas fiables al abrirlo gratis</li>',
+      sup_eyebrow: 'PROYECTO COMUNITARIO · SIN MUROS DE PAGO',
+      sup_title: '100 % gratis para todos. Sostenido con donaciones.',
+      sup_desc: 'Queremos que cualquier jugador o streamer de Origins TCG pueda usar OriginsPulse completo desde el primer día. Las donaciones son 100 % voluntarias y ayudan a mantenerlo actualizado.',
+      c1_name: 'OriginsPulse Gratis', c1_role: 'Suite completa de marcador, torneos Bo3/Bo5 y Studio OBS', c1_badge: '100 % GRATIS',
+      c1_price: '0 €', c1_period: 'para siempre · sin suscripciones',
+      c1_list: '<li><strong>Todo desbloqueado:</strong> sin marca de agua, logo propio, 4 temas, TikTok 9:16 y Auto-Deck</li><li>Auto-detector W/L (ES + EN) listo de fábrica con gestor de plantillas</li><li><strong>HUD de Torneos Bo3 / Bo5</strong> (/tournament) con Match Point y auto-score</li><li><strong>Studio OBS completo:</strong> pop-up !deck, ruleta, alertas, mando móvil QR y triggers OBS</li><li>Historial de sesiones, capítulos YouTube, tarjetas PNG, Discord y exportación CSV/JSON</li><li class="note">Si te ahorra horas en directo, puedes invitar a un café al proyecto</li>',
+      c1_cta_dl: 'Descargar gratis (.exe)',
+      c1_cta_donate: 'Apoyar con una donación',
+      c1_donate_note: 'Las donaciones son 100 % voluntarias y financian mantenimiento ante parches de Origins TCG, nuevos overlays y la evolución del Coach.',
+      c1_donate_soon: 'Enlace de donaciones en preparación. ¡Gracias por querer apoyar el proyecto! Muy pronto estará activo aquí y en los directos de Checho.',
+      c2_name: 'Coach Competitivo', c2_role: 'Pruebas cerradas con creadores de contenido y pros', c2_badge: 'FASE CERRADA',
+      c2_stage: 'Beta', c2_period: 'recopilación de datos reales',
+      c2_list: '<li><strong>Scouting en directo:</strong> historial automático contra cada rival, su Líder Legendario y tus notas tácticas privadas</li><li><strong>Analítica real de ladder y torneo:</strong> winrate por Líder rival, Localizaciones y plan de Barreras 20+20 / 20+40</li><li><strong>Por qué es cerrada ahora:</strong> estamos recopilando datos reales con creadores y pros para calibrar la precisión antes del lanzamiento abierto</li><li>Acceso mediante clave de tester en Ajustes para colaboradores de la fase de pruebas</li>',
+      c2_status: 'En pruebas privadas junto a Checho, creadores de contenido y jugadores competitivos de Origins TCG. Cuando terminemos la recopilación y calibración, se abrirá a la comunidad.',
+      c2_cta: 'Soy creador / pro · Solicitar acceso',
       st_eyebrow: 'PUESTA EN MARCHA',
       st_title: 'En OBS en cuatro pasos',
       s1_t: 'Instala en Windows', s1_d: 'Ejecuta OriginsPulse-Setup.exe. No pide permisos de administrador ni Python.',
       s2_t: 'Activa OBS WebSocket', s2_d: 'El asistente indica dónde copiar la contraseña de OBS y comprueba la conexión.',
       s3_t: 'Añade el overlay', s3_d: 'Elige tu captura de Origins TCG y crea la fuente del HUD o del torneo con un clic.',
-      s4_t: 'Juega y emite', s4_d: 'Cada partida suma sola en el marcador y el Coach guarda rivales y localizaciones.',
-      dl_title: 'OriginsPulse-Setup.exe · Starter gratis (Windows 10/11)',
-      dl_meta: 'Instalador firmado por GitHub Actions · ~22 MB · Actualizable desde el panel',
-      foot_note: 'OriginsPulse — Herramienta independiente de broadcast y estadísticas para Origins TCG. No afiliada a Koin Games.',
-      foot_support: 'Soporte',
+      s4_t: 'Juega y emite', s4_d: 'Cada partida suma sola en el marcador, el torneo y tus estadísticas locales.',
+      dl_title: 'OriginsPulse-Setup.exe · Edición única gratuita (Windows 10/11)',
+      dl_meta: '100 % Gratis · Sin marca de agua · ~22 MB · Actualizable desde el panel',
+      foot_note: 'OriginsPulse — Herramienta comunitaria gratuita de broadcast y estadísticas para Origins TCG. No afiliada a Koin Games.',
+      foot_support: 'Contacto / Issues',
     },
     en: {
-      nav_play: 'Sandbox', nav_demos: 'Demos', nav_specs: 'Modules', nav_editions: 'Starter & Pro', nav_install: 'Install', nav_dl: 'Download .exe',
-      hero_eyebrow: 'WINDOWS 10/11 · OBS WEBSOCKET · EN / ES',
-      hero_title: 'Auto W/L scoreboard, Bo3/Bo5 tournament HUD, and Coach for Origins TCG.',
-      hero_sub: 'Reads Victory and Defeat banners straight from OBS with zero manual clicks. Ships with a Bo3/Bo5 tournament bar, live chat alerts, and local Opponent, Location, and 20/40 Barrier OCR.',
-      hero_btn_dl: 'Download Starter (.exe)',
-      hero_btn_compare: 'Compare Starter & Pro',
+      nav_play: 'Sandbox', nav_demos: 'Demo', nav_specs: 'Features', nav_support: 'Donate & Coach', nav_install: 'Install', nav_dl: 'Download Free',
+      hero_eyebrow: '100% FREE · WINDOWS 10/11 · OBS WEBSOCKET · EN / ES',
+      hero_title: 'Auto W/L scoreboard, Bo3/Bo5 tournament HUD, and OBS Studio — free for Origins TCG.',
+      hero_sub: 'One complete free edition with zero paywalls, zero watermarks, and zero subscriptions. Reads Victory and Defeat banners straight from OBS, with 4 broadcast themes, Bo3/Bo5 tournament HUD, !deck pop-ups, and roulette. Community-funded via optional donations.',
+      hero_btn_dl: 'Download Free (.exe)',
+      hero_btn_donate: 'Support with a Donation',
       fact_os_k: 'Requirements', fact_os_v: 'Windows 10/11 · No Python',
-      fact_tier_k: 'Model', fact_tier_v: 'Starter €0 · Pro €4.20 one-time',
-      fact_ver_k: 'Release',
+      fact_model_k: 'Model', fact_model_v: '100% Free · Donations',
+      fact_coach_k: 'Coach', fact_coach_v: 'Closed Testing (Creators & Pros)',
       pg_stage_lbl: 'OBS PREVIEW · INTERACTIVE',
       bg_arena: 'Board', bg_dark: 'Dark', bg_grid: 'Grid', bg_light: 'Light',
       sim_win: '+1 Win', sim_loss: '+1 Loss', sim_undo: 'Undo', sim_reset: 'Reset', sim_auto: 'Auto',
-      pg_themes: 'Visual Theme', pg_decks: 'Deck / Legendary Leader',
+      pg_themes: 'Visual Theme (all free)', pg_decks: 'Deck / Legendary Leader',
       pg_density: 'Density', fmt_full: 'Full', fmt_compact: 'Compact',
       pg_ovl_lang: 'Overlay Language', pg_scale: 'Scale', pg_opacity: 'Backdrop',
       tog_wr: 'Win Rate (%)', tog_st: 'Streak', tog_pips: 'Last 10', tog_deck: 'Active Deck',
       col_w: 'W', col_l: 'L', btn_reset_cols: 'Reset',
       pg_obs_url: 'OBS URL:', btn_copy: 'Copy', btn_copied: 'Copied',
-      vid_eyebrow: 'RECORDED PRODUCT DEMOS',
-      vid_title: 'Starter and Pro in action',
-      vid_tab_free: 'Starter (€0)',
-      vid_tab_pro: 'Pro (€4.20 · Beta)',
-      vid_bar_free: 'Starter Demo · Auto W/L detection and Origins Neon HUD',
-      vid_bar_pro: 'Pro Demo · Bo3/Bo5 Tournament HUD, OBS Studio, and Local Coach',
+      vid_eyebrow: 'ONE COMPLETE EDITION',
+      vid_title: 'OriginsPulse in action',
+      vid_badge: '100% FREE · NO WATERMARK',
+      vid_bar_title: 'Full Demo · Auto W/L detector, 4 themes, Bo3/Bo5 Tournament HUD & OBS Studio',
+      vid_bar_spec: 'Windows + OBS · 100% Local · 20 s',
       sp_eyebrow: 'LOCAL ARCHITECTURE',
-      sp_title: 'Three modules, zero cloud lock-in, full OBS control',
+      sp_title: 'Zero cloud, zero logins, full control inside OBS',
       sp_desc: 'OriginsPulse runs as a local Windows server and docks straight into OBS without uploading gameplay captures or account credentials.',
-      t1_title: 'Detector & Main HUD',
-      t1_lead: 'Recognizes VICTORY! / DEFEAT! and ¡VICTORIA! / ¡DERROTA! out of the box via IoU shape + accent verification.',
-      t1_list: '<li>4 broadcast styles plus 9:16 vertical mode for TikTok Live</li><li>Automatic Deck & Legendary Leader detection on deck screens</li><li>Visual Template Manager and safe screenshot tester</li><li>Windows global hotkeys plus anonymous Twitch chat commands</li>',
+      t1_title: 'Auto Detector & Main HUD',
+      t1_lead: 'Recognizes VICTORY! / DEFEAT! and ¡VICTORIA! / ¡DERROTA! out of the box straight from your OBS capture.',
+      t1_list: '<li>All 4 broadcast styles (Origins Neon, Minimal, Esports Bar, Pill) + 9:16 TikTok Vertical</li><li>No watermark, custom channel logo slot, custom accent colors, and ECG Pulse sparkline</li><li>Automatic Deck &amp; Legendary Leader detection (Auto-Deck) + visual Template Manager</li><li>Windows global hotkeys, anonymous Twitch chat (!w, !l, !undo, !reset, !deck), and Stream Deck</li>',
       t2_title: 'Bo3/Bo5 Tournaments & OBS Studio',
       t2_lead: 'Built for live tournament broadcasts and community streams without external hardware.',
-      t2_list: '<li>Bo3 and Bo5 scoreboard with Match Point, Decider, and auto W/L sync</li><li>12s OBS !deck pop-up triggered directly by viewers in chat</li><li>On-stream Deck Roulette and Wi-Fi Mobile QR touch remote</li><li>OBS WebSocket triggers: menu Auto-Hide, Replay Buffer, defeat filter</li>',
-      t3_title: 'Local Competitive Coach (OCR)',
-      t3_lead: 'Reads live matches directly from your OBS source and stores full history on disk.',
-      t3_list: '<li>Live OCR for Opponent, enemy Legendary, 3 Locations, and 20/40 Barriers</li><li>Opponent Memory and private tactical notes when re-matching rivals</li><li>Matchup matrix, deck versioning (v1 vs v2), and 25-card draw odds</li><li>YouTube timestamp chapters, 16:9 / 9:16 PNG cards, and Discord webhook</li>',
-      ed_eyebrow: 'TWO EDITIONS · NO SUBSCRIPTIONS',
-      ed_title: 'Starter free forever. Pro is €4.20 one-time.',
-      ed_desc: 'Download Starter today. Pro is currently in live closed beta with Chechazo and opens for one-time purchase soon.',
-      e1_name: 'Starter', e1_role: 'Core automatic W/L overlay for live streams', e1_badge: 'AVAILABLE',
-      e1_price: '€0', e1_period: 'forever',
-      e1_list: '<li>Built-in EN & ES automatic W/L detection</li><li>Full Origins Neon HUD with score animations and streak</li><li>Deck label, Win Rate %, and last 10 match strip</li><li>Windows global hotkeys, Twitch chat, and System Tray</li><li class="note">Displays a small integrated OriginsPulse badge on the HUD</li>',
-      e1_cta: 'Download Starter (.exe)',
-      e2_name: 'OriginsPulse Pro', e2_role: 'Bo3/Bo5 Tournament HUD, OBS Studio & Local Coach', e2_badge: 'CLOSED BETA',
-      e2_price: '€4.20', e2_period: 'one-time · no recurring fee',
-      e2_list: '<li><strong>No watermark</strong> plus custom channel logo slot in the HUD</li><li><strong>Bo3 / Bo5 Tournament HUD</strong> (/tournament) with Match Point & auto-score</li><li>All 4 themes, custom colors, 9:16 TikTok Vertical, and ECG Pulse</li><li><strong>Local Coach OCR:</strong> Opponent Memory, matchups, v1/v2 diff, 20/40 Barriers</li><li><strong>OBS Studio:</strong> chat !deck pop-up, Deck Roulette, 3W/5W alerts, Mobile QR Remote</li><li>OBS Auto-Hide, Replay Buffer, YouTube Chapters, PNG Session Cards & Discord</li>',
-      e2_status: 'Currently in live closed beta with Chechazo. One-time €4.20 purchase opens right after beta testing (Founder keys activate in Settings).',
+      t2_list: '<li>Live Bo3 and Bo5 scoreboard with Match Point, Decider, and automatic W/L scoring</li><li>12s OBS !deck pop-up triggered by viewers in chat plus deck-switch banners</li><li>On-stream Deck Roulette and Wi-Fi Mobile QR touch remote</li><li>OBS triggers (menu Auto-Hide, Replay Buffer, defeat filter), YouTube chapters, PNG cards &amp; Discord</li>',
+      t3_title: 'Local Competitive Coach',
+      t3_tag: 'CLOSED BETA · CREATORS & PROS',
+      t3_lead: 'Currently in closed testing with content creators and pro players to gather real match data and calibrate accuracy before opening it to the whole community.',
+      t3_list: '<li><strong>Live scouting &amp; opponent memory:</strong> spots your rival and their Legendary at match start, surfacing past record and private notes</li><li><strong>Matchups &amp; Locations:</strong> shows which enemy Legendaries and board Locations drive your best and worst winrates</li><li><strong>Pacing &amp; barrier reads:</strong> tracks fast vs late-game winrate, session fatigue, cold streaks, and 20+20 vs 20+40 win plans</li><li><strong>Calibrated rollout:</strong> battle-tested live across setups and tournaments to ensure rock-solid reads for public release</li>',
+      sup_eyebrow: 'COMMUNITY PROJECT · NO PAYWALLS',
+      sup_title: '100% free for everyone. Powered by donations.',
+      sup_desc: 'Every Origins TCG player and streamer gets the full OriginsPulse broadcast suite from day one. Voluntary donations help keep updates, patches, and new tools shipping.',
+      c1_name: 'OriginsPulse Free', c1_role: 'Full auto scoreboard, Bo3/Bo5 tournaments & OBS Studio', c1_badge: '100% FREE',
+      c1_price: '€0', c1_period: 'forever · no subscriptions',
+      c1_list: '<li><strong>Everything unlocked:</strong> zero watermark, custom logo, all 4 themes, 9:16 TikTok &amp; Auto-Deck</li><li>Built-in EN &amp; ES automatic W/L detection with Template Manager</li><li><strong>Bo3 / Bo5 Tournament HUD</strong> (/tournament) with Match Point &amp; auto-score</li><li><strong>Full OBS Studio:</strong> viewer !deck pop-up, Deck Roulette, alerts, Mobile QR Remote &amp; triggers</li><li>Session history, YouTube chapters, 16:9 / 9:16 PNG cards, Discord recap &amp; CSV/JSON export</li><li class="note">Enjoying OriginsPulse on stream? Buy the project a coffee anytime</li>',
+      c1_cta_dl: 'Download Free (.exe)',
+      c1_cta_donate: 'Support with a Donation',
+      c1_donate_note: 'Donations are 100% optional and support game-patch maintenance, new broadcast overlays, and Coach development.',
+      c1_donate_soon: 'Donation link coming soon. Thank you for wanting to support the project — it will be live here and on Checho’s streams shortly.',
+      c2_name: 'Competitive Coach', c2_role: 'Closed testing with content creators & pro players', c2_badge: 'CLOSED TESTING',
+      c2_stage: 'Beta', c2_period: 'real match data collection',
+      c2_list: '<li><strong>Live scouting:</strong> automatic past record vs each rival, enemy Legendary detection, and private tactical notes</li><li><strong>Ladder &amp; tournament analytics:</strong> winrate by enemy Legendary, board Locations, and 20+20 / 20+40 Barrier plans</li><li><strong>Why closed testing first:</strong> we are gathering real gameplay data with creators and pros to calibrate accuracy before public release</li><li>Tester key activation in Settings for closed-beta collaborators</li>',
+      c2_status: 'Running private tests with Checho, content creators, and competitive Origins TCG players. Once calibration wraps up, Coach opens to the community.',
+      c2_cta: 'Creator / Pro · Request Beta Access',
       st_eyebrow: 'QUICK SETUP',
       st_title: 'Running in OBS in four steps',
       s1_t: 'Install on Windows', s1_d: 'Run OriginsPulse-Setup.exe. No administrator rights or Python needed.',
       s2_t: 'Enable OBS WebSocket', s2_d: 'The wizard shows where to copy your OBS password and checks the link.',
       s3_t: 'Add the browser source', s3_d: 'Pick your Origins TCG capture and insert the HUD or tournament bar in one click.',
-      s4_t: 'Play & broadcast', s4_d: 'Matches update automatically while Coach logs rivals, decks, and Locations.',
-      dl_title: 'OriginsPulse-Setup.exe · Free Starter (Windows 10/11)',
-      dl_meta: 'Built via GitHub Actions · ~22 MB · In-app update check',
-      foot_note: 'OriginsPulse — Independent broadcast HUD and match tracker for Origins TCG. Not affiliated with Koin Games.',
-      foot_support: 'Support',
+      s4_t: 'Play & broadcast', s4_d: 'Matches update automatically across your HUD, tournament bar, and local history.',
+      dl_title: 'OriginsPulse-Setup.exe · Single Free Edition (Windows 10/11)',
+      dl_meta: '100% Free · No watermark · ~22 MB · In-app update check',
+      foot_note: 'OriginsPulse — Free community broadcast HUD and match tracker for Origins TCG. Not affiliated with Koin Games.',
+      foot_support: 'Contact / Issues',
     }
   };
 
@@ -167,6 +178,27 @@
     $('langSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === uiLang)));
     document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  }
+
+  function wireDonateButton(){
+    const btn = $('donateBtn');
+    const note = $('donateNote');
+    if (!btn) return;
+    if (DONATE_URL){
+      btn.href = DONATE_URL;
+      btn.target = '_blank';
+      btn.rel = 'noopener';
+      btn.onclick = null;
+    } else {
+      btn.href = '#support';
+      btn.onclick = e => {
+        e.preventDefault();
+        if (note){
+          note.textContent = t('c1_donate_soon');
+          note.classList.add('highlight');
+        }
+      };
+    }
   }
 
   function computeStageFit(){
@@ -260,23 +292,6 @@
     $('pgUrl').textContent = 'http://localhost:8787/overlay?' + q.toString();
   }
 
-  let activeVid = 'free';
-  function setShowcaseVideo(kind){
-    activeVid = kind === 'pro' ? 'pro' : 'free';
-    const tabs = $('vidTabs');
-    if (tabs) tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.vid === activeVid)));
-    const vid = $('showcaseVid');
-    if (vid){
-      vid.src = activeVid === 'pro' ? 'assets/showcase-pro.mp4' : 'assets/showcase-free.mp4';
-      vid.poster = activeVid === 'pro' ? 'assets/showcase-pro-poster.png' : 'assets/showcase-free-poster.png';
-      vid.load();
-      vid.play().catch(() => {});
-    }
-    if ($('vidBarTitle')) $('vidBarTitle').textContent = t(activeVid === 'pro' ? 'vid_bar_pro' : 'vid_bar_free');
-    if ($('vidBarBadge')) $('vidBarBadge').textContent = activeVid === 'pro' ? 'Pro · 4,20 € · 20 s' : 'Starter · 0 € · 15 s';
-  }
-  if ($('vidTabs')) $('vidTabs').querySelectorAll('button').forEach(b => { b.onclick = () => setShowcaseVideo(b.dataset.vid); });
-
   $('cWin').value = DEF_WIN;
   $('cLoss').value = DEF_LOSS;
 
@@ -286,7 +301,6 @@
       state.lang = uiLang;
       $('pgLang').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === state.lang)));
       applyI18n();
-      setShowcaseVideo(activeVid);
       renderHud();
     };
   });
@@ -367,7 +381,6 @@
     .then(rel => {
       if (!rel || !rel.tag_name) return;
       $('navVer').textContent = rel.tag_name;
-      $('metaVer').textContent = rel.tag_name;
       const exe = (rel.assets || []).find(a => /\.exe$/i.test(a.name));
       if (exe && exe.browser_download_url){
         document.querySelectorAll('.dl-link').forEach(a => { a.href = exe.browser_download_url; });
@@ -377,6 +390,7 @@
 
   addEventListener('resize', () => renderHud());
   $('pgLang').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === state.lang)));
+  wireDonateButton();
   applyI18n();
   renderHud();
 })();
